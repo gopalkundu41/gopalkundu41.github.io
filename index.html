@@ -117,6 +117,27 @@
     }
     html.light body::before { opacity: 0.04; }
 
+
+    /* ===== HOME 3D VIEWER (first section) ===== */
+    .home-viewer {
+      position: relative; width: 100%;
+      height: calc(100vh - var(--nav-h, 68px)); height: calc(100svh - var(--nav-h, 68px));
+      background: var(--bg);
+    }
+    #homeHero { scroll-margin-top: var(--nav-h, 68px); }
+    .home-viewer iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
+    .hv-scroll {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 26px; border-radius: 999px; cursor: pointer;
+      font-family: var(--font-body); font-weight: 600; font-size: .95rem;
+      background: var(--teal); color: #fff; border: 0; box-shadow: var(--shadow-md);
+    }
+    .hv-scroll:hover { filter: brightness(1.12); }
+    .hv-scroll svg { animation: hvBob 1.6s ease-in-out infinite; }
+    @keyframes hvBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
     /* ===== IMAGE LIGHTBOX ===== */
     .zoomable-img { cursor: zoom-in; transition: transform 0.4s cubic-bezier(0.2,0.8,0.2,1); }
     .zoomable-img:hover { transform: scale(2); }
@@ -2505,6 +2526,7 @@
 </head>
 <body>
 
+
 <!-- ===== SCROLL PROGRESS BAR ===== -->
 <div id="scrollProgress"></div>
 
@@ -2552,8 +2574,17 @@
 <!-- ==================== HOME PAGE ==================== -->
 <div id="page-home" class="page active">
 
+  <!-- 3D VIEWER (first thing on the home page) -->
+  <section class="home-viewer" id="homeViewer">
+    <iframe src="model-viewer.html" title="Interactive exploded 3D model viewer" allowfullscreen></iframe>
+    <button class="hv-scroll" type="button" onclick="document.getElementById('homeHero').scrollIntoView({behavior:'smooth'})">
+      Enter Portfolio
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </button>
+  </section>
+
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="homeHero">
     <div class="hero-content">
       <div class="hero-copy">
         <div class="hero-eyebrow"><span></span>Mechanical Design Engineer</div>
@@ -2578,27 +2609,6 @@
       </div>
     </div>
   </section>
-
-  <!-- 3D MODEL SHOWCASE -->
-  <div class="model3d-section">
-    <div class="model3d-inner">
-      <div class="model3d-header">
-        <div class="section-label">Interactive preview</div>
-        <h2 class="section-title" style="margin-bottom:0.75rem;">Explore a model in 3D</h2>
-        <p class="hero-value-prop" style="max-width:640px;margin:0 auto;">
-          Drag to rotate, scroll to zoom — a live look at the kind of production-ready CAD work I deliver.
-        </p>
-      </div>
-      <div class="model3d-stage">
-        <iframe
-          src="model-viewer.html"
-          title="Interactive exploded 3D model viewer"
-          style="width:100%;height:100%;border:0;display:block;"
-          loading="lazy"
-        ></iframe>
-      </div>
-    </div>
-  </div>
 
   <!-- LATEST WORK -->
   <div class="section" style="padding-top:4rem;padding-bottom:1rem;">
@@ -3624,6 +3634,7 @@
     const thumb = document.getElementById('toggleThumb');
     if (thumb) thumb.textContent = useDark ? '🌙' : '☀️';
   })();
+
 
   // ===== PAGE NAV =====
   function showPage(pageId) {
