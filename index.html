@@ -125,7 +125,17 @@
       background: var(--bg);
     }
     #homeHero { scroll-margin-top: var(--nav-h, 68px); }
-    .home-viewer iframe { width: calc(100% - 46px); height: 100%; border: 0; display: block; background: var(--bg); }
+    .home-viewer iframe { width: calc(100% - 46px); margin-left: 0; height: 100%; border: 0; display: block; background: var(--bg); }
+    .hv-left {
+      position: absolute; top: 0; left: 0; bottom: 0; width: 46px; z-index: 2;
+      background: linear-gradient(to right, var(--surface2), transparent);
+      border-right: 1px solid var(--border);
+      display: none; pointer-events: none;
+    }
+    @media (min-width: 1200px) {
+      .hv-left { display: block; }
+      .home-viewer iframe { margin-left: 46px; width: calc(100% - 92px); }
+    }
     /* Right-edge strip: the 3D viewer uses the wheel for itself, so this strip scrolls the page */
     .hv-gutter {
       position: absolute; top: 0; right: 0; bottom: 0; width: 46px; z-index: 2;
@@ -1913,8 +1923,10 @@
     /* ===== SOCIAL SIDEBAR ===== */
     .social-sidebar {
       position: fixed;
-      left: 1.5rem;
-      bottom: 0;
+      left: 0;
+      width: 46px;
+      top: 50%;
+      transform: translateY(-50%);
       z-index: 50;
       display: flex;
       flex-direction: column;
@@ -2580,6 +2592,7 @@
 
   <!-- 3D VIEWER (first thing on the home page) -->
   <section class="home-viewer" id="homeViewer">
+    <div class="hv-left" aria-hidden="true"></div>
     <iframe id="homeViewerFrame" src="model-viewer.html" title="Interactive exploded 3D model viewer" allowfullscreen></iframe>
     <div class="hv-gutter" id="hvGutter" title="Scroll down" onclick="document.getElementById('homeHero').scrollIntoView({behavior:'smooth'})">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
@@ -3629,6 +3642,7 @@
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
     const thumb = document.getElementById('toggleThumb');
     if (thumb) thumb.textContent = isLight ? '☀️' : '🌙';
+    syncViewerTheme();
   }
 
   (function initTheme() {
@@ -3640,6 +3654,28 @@
     if (thumb) thumb.textContent = useDark ? '🌙' : '☀️';
   })();
 
+
+  // ===== HOME VIEWER: follow the site's light / dark theme =====
+  function syncViewerTheme() {
+    const frame = document.getElementById('homeViewerFrame');
+    if (!frame || !frame.contentWindow) return;
+    const theme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    try { frame.contentWindow.postMessage({ type: 'theme', theme, bg }, '*'); } catch (e) {}
+    try { // works when model-viewer.html is on the same origin
+      const doc = frame.contentDocument;
+      if (!doc || !doc.head) return;
+      let st = doc.getElementById('parent-theme');
+      if (!st) { st = doc.createElement('style'); st.id = 'parent-theme'; doc.head.appendChild(st); }
+      st.textContent = `html,body,model-viewer{background:${bg} !important;--poster-color:${bg};color-scheme:${theme}}`;
+      doc.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  }
+  document.getElementById('homeViewerFrame')?.addEventListener('load', syncViewerTheme);
+  window.addEventListener('message', e => {
+    const f = document.getElementById('homeViewerFrame');
+    if (f && e.source === f.contentWindow && e.data && e.data.type === 'viewer-ready') syncViewerTheme();
+  });
 
   // ===== PAGE NAV =====
   function showPage(pageId) {
