@@ -14,7 +14,25 @@
   <meta name="twitter:description" content="Senior Mechanical Design Engineer with 7+ years of experience. SOLIDWORKS Certified Professional (CSWP). 150+ CAD projects delivered for clients in 20+ countries." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <link rel="preload" href="3D_TEST_MODEL_FOR_WEB.glb" as="fetch" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <script>
+    // Google's <model-viewer> library (used by project pop-ups) loads only AFTER the hero 3D model is shown,
+    // so it doesn't compete with it for bandwidth.
+    (function () {
+      var started = false;
+      function loadMV() {
+        if (started) return; started = true;
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js';
+        document.head.appendChild(s);
+      }
+      window.__loadModelViewerLib = loadMV;
+      window.addEventListener('load', function () { setTimeout(loadMV, 12000); });
+    })();
+  </script>
   <style>
     /* ===== RESET & BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -3366,6 +3384,7 @@
   }
   function openById(id) { const p = list().find(x => x.id === id); if (p) showModal(p); }
   function showModal(p) {
+    if (window.__loadModelViewerLib) window.__loadModelViewerLib();
     const imgs = p.images.map(src => `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" onclick="openLightbox(this.src,this.alt)" />`).join('');
     const vid = videoEmbed(p.video) ? `<div class="pm-embed">${videoEmbed(p.video)}</div>` : '';
     const mdl = p.model ? `<div class="pm-embed"><model-viewer src="${esc(p.model)}" alt="3D model of ${esc(p.title)}" camera-controls auto-rotate shadow-intensity="1" environment-image="neutral"></model-viewer></div>` : '';
@@ -3627,6 +3646,7 @@
 
   // ===== PROJECT 3D TOGGLE =====
   function toggleProject3D(btn, containerId, modelSrc) {
+    if (window.__loadModelViewerLib) window.__loadModelViewerLib();
     const container = document.getElementById(containerId);
     if (!container) return;
     const viewer = container.querySelector('model-viewer');
@@ -3664,7 +3684,7 @@
     if (!frame || !frame.contentWindow) return;
     const theme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
     const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-    try { frame.contentWindow.postMessage({ type: 'theme', theme, bg }, '*'); } catch (e) {}
+    try { frame.contentWindow.postMessage(JSON.stringify({ type: 'theme', theme: String(theme), bg: String(bg) }), '*'); } catch (e) {}
     try { // works when model-viewer.html is on the same origin
       const doc = frame.contentDocument;
       if (!doc || !doc.head) return;
@@ -3677,7 +3697,11 @@
   document.getElementById('homeViewerFrame')?.addEventListener('load', syncViewerTheme);
   window.addEventListener('message', e => {
     const f = document.getElementById('homeViewerFrame');
-    if (f && e.source === f.contentWindow && e.data && e.data.type === 'viewer-ready') syncViewerTheme();
+    if (!f || e.source !== f.contentWindow) return;
+    let d = e.data;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (_) { return; } }
+    if (d && d.type === 'viewer-ready') syncViewerTheme();
+    if (d && d.type === 'model-loaded' && window.__loadModelViewerLib) window.__loadModelViewerLib();
   });
 
   // ===== PAGE NAV =====
