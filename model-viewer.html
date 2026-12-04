@@ -18,26 +18,14 @@
 #home svg{width:21px;height:21px}
 #viewer canvas{opacity:0;transition:opacity .7s ease}
 body.ready #viewer canvas{opacity:1}
-#loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s;color:var(--ld,#46566b);font-family:'Outfit','Segoe UI',Arial,sans-serif;padding:0 16px}
+#loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s;font-family:'Outfit','Segoe UI',Arial,sans-serif;padding:0 16px}
 #loader.done{opacity:0;visibility:hidden}
 body:not(.ready) #home{opacity:0;pointer-events:none}
 #home{transition:opacity .5s .2s,background .2s,transform .2s}
-#loader .bar{position:relative;width:min(560px,90vw);height:54px;border-radius:14px;overflow:hidden;border:1px solid var(--lb,rgba(70,86,107,.28));background:var(--lg,rgba(70,86,107,.06))}
-#loader .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--lf,rgba(4,45,101,.16));transition:width .25s}
-#loader.indet .bar i{width:34%;animation:ld 1.2s ease-in-out infinite}
-@keyframes ld{0%{left:-34%}100%{left:100%}}
-#loader .facts{position:absolute;inset:0}
-#loader .facts span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 14px;white-space:nowrap;font-size:16px;font-weight:600;letter-spacing:.04em;opacity:0;animation:fact 13.2s infinite both}
-#loader .facts span:nth-child(1){animation-delay:0s}
-#loader .facts span:nth-child(2){animation-delay:2.2s}
-#loader .facts span:nth-child(3){animation-delay:4.4s}
-#loader .facts span:nth-child(4){animation-delay:6.6s}
-#loader .facts span:nth-child(5){animation-delay:8.8s}
-#loader .facts span:nth-child(6){animation-delay:11s}
-@keyframes fact{0%{opacity:0;transform:translateY(10px)}4%,14%{opacity:1;transform:none}17%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
-#ldText{display:none}
-@media (max-width:480px){#loader .facts span{font-size:13px;letter-spacing:.02em}}
-@media (prefers-reduced-motion:reduce){#loader .facts span{animation:none}#loader .facts span:first-child{opacity:1}}
+#loader .tw{display:inline-flex;align-items:center;font-size:clamp(34px,7vw,64px);font-weight:700;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;color:var(--lt,#18262f);min-height:1.15em}
+#loader .cur{display:inline-block;width:.07em;height:.9em;margin-left:.08em;background:var(--ac,#042d65);border-radius:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#loader .cur{animation:none}}
 #status{position:fixed;right:14px;top:14px;max-width:260px;background:#15191ddd;border:1px solid #343a42;border-radius:7px;padding:8px 10px;font-size:11px;color:#a3abb5;line-height:1.45;display:none}
 #status.show{display:block}
 #viewer.selecting{cursor:crosshair}
@@ -58,6 +46,7 @@ body:not(.ready) #home{opacity:0;pointer-events:none}
   r.background=bg;
   r.setProperty("--ld",theme==="dark"?"#b9c4de":"#46566b");
   r.setProperty("--ac",theme==="dark"?"#86aae6":"#042d65");
+  r.setProperty("--lt",theme==="dark"?"#e8ecf5":"#18262f");
   r.setProperty("--lb",theme==="dark"?"rgba(185,196,222,.28)":"rgba(70,86,107,.28)");
   r.setProperty("--lg",theme==="dark"?"rgba(185,196,222,.06)":"rgba(70,86,107,.06)");
   r.setProperty("--lf",theme==="dark"?"rgba(134,170,230,.22)":"rgba(4,45,101,.16)");
@@ -82,20 +71,22 @@ body:not(.ready) #home{opacity:0;pointer-events:none}
 <body>
 <div id="viewer"></div>
 <div id="status"></div>
-<div id="loader" class="indet" aria-live="polite">
-  <div class="bar">
-    <i></i>
-    <div class="facts">
-      <span>Gopal Kundu</span>
-      <span>Mechanical Design Engineer</span>
-      <span>SOLIDWORKS Certified Professional (CSWP)</span>
-      <span>7+ years of design experience</span>
-      <span>150+ CAD projects · 20+ countries</span>
-      <span>Bicycle CAD · Sheet metal · Mechanical design</span>
-    </div>
-  </div>
-  <div id="ldText"></div>
+<div id="loader" aria-live="polite">
+  <div class="tw" aria-label="Gopal Kundu"><span id="typed"></span><span class="cur"></span></div>
 </div>
+<script>
+// Types the name while the 3D model loads. window.__typeDone resolves once the name is fully typed.
+(function(){
+  var el=document.getElementById('typed'),txt='Gopal Kundu',i=0;
+  window.__typeDone=new Promise(function(res){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=txt;res();return;}
+    (function step(){
+      if(i<=txt.length){ el.textContent=txt.slice(0,i); i++; setTimeout(step,i===1?350:90+Math.random()*80); }
+      else setTimeout(res,400);
+    })();
+  });
+})();
+</script>
 
 <button id="home" type="button" title="Home view" aria-label="Home view">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5a.5.5 0 0 0 .5.5H10v-5.5h4V20h4a.5.5 0 0 0 .5-.5V10"/></svg>
@@ -471,16 +462,12 @@ function load(){
    frameWhole();
    explode(0);
    // loader ends first, then the model is revealed - they never overlap
-   $("loader").classList.add("done");
-   setTimeout(()=>document.body.classList.add("ready"),450);
+   Promise.resolve(window.__typeDone).then(()=>{
+     $("loader").classList.add("done");
+     setTimeout(()=>document.body.classList.add("ready"),450);
+   });
    try{ if(parent!==window)parent.postMessage(JSON.stringify({type:"model-loaded"}),"*"); }catch(_){}
- },xhr=>{
-   if(xhr&&xhr.lengthComputable&&xhr.total>0){
-     const pct=Math.min(100,Math.round(xhr.loaded/xhr.total*100));
-     $("loader").classList.remove("indet");
-     $("loader").querySelector("i").style.width=pct+"%";
-   }
- },e=>{
+ },undefined,e=>{
    console.error(e);
    $("loader").classList.add("done");document.body.classList.add("ready");
    showStatus("<b>Load failed.</b><br>"+(e.message||e));
@@ -518,6 +505,7 @@ function applyTheme(bg,theme){
  currentTheme=theme==="dark"?"dark":"light";
  document.documentElement.style.setProperty("--ld",currentTheme==="dark"?"#b9c4de":"#46566b");
  document.documentElement.style.setProperty("--ac",currentTheme==="dark"?"#86aae6":"#042d65");
+ document.documentElement.style.setProperty("--lt",currentTheme==="dark"?"#e8ecf5":"#18262f");
  document.documentElement.style.setProperty("--lb",currentTheme==="dark"?"rgba(185,196,222,.28)":"rgba(70,86,107,.28)");
  document.documentElement.style.setProperty("--lg",currentTheme==="dark"?"rgba(185,196,222,.06)":"rgba(70,86,107,.06)");
  document.documentElement.style.setProperty("--lf",currentTheme==="dark"?"rgba(134,170,230,.22)":"rgba(4,45,101,.16)");
