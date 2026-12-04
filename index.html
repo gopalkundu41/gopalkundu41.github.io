@@ -125,18 +125,22 @@
       background: var(--bg);
     }
     #homeHero { scroll-margin-top: var(--nav-h, 68px); }
-    .home-viewer iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
-    .hv-shield {
-      position: absolute; inset: 0; z-index: 2; cursor: pointer;
-      display: flex; align-items: flex-start; justify-content: center;
-      padding-top: 1rem; background: transparent;
+    .home-viewer iframe { width: calc(100% - 46px); height: 100%; border: 0; display: block; background: var(--bg); }
+    /* Right-edge strip: the 3D viewer uses the wheel for itself, so this strip scrolls the page */
+    .hv-gutter {
+      position: absolute; top: 0; right: 0; bottom: 0; width: 46px; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      color: var(--text3); cursor: pointer; touch-action: pan-y;
+      background: linear-gradient(to left, var(--surface2), transparent);
+      border-left: 1px solid var(--border);
     }
-    .hv-shield[hidden] { display: none; }
-    .hv-shield span {
-      font: 600 .8rem var(--font-body); color: var(--text2);
-      background: var(--nav-bg); border: 1px solid var(--border2);
-      padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    .hv-gutter span {
+      writing-mode: vertical-rl; font: 500 .68rem var(--font-mono);
+      letter-spacing: .25em; text-transform: uppercase;
     }
+    .hv-gutter svg { animation: hvBob 1.6s ease-in-out infinite; }
+    .hv-gutter:hover { color: var(--teal); }
+    @keyframes hvBob { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 
     /* ===== IMAGE LIGHTBOX ===== */
     .zoomable-img { cursor: zoom-in; transition: transform 0.4s cubic-bezier(0.2,0.8,0.2,1); }
@@ -2577,7 +2581,11 @@
   <!-- 3D VIEWER (first thing on the home page) -->
   <section class="home-viewer" id="homeViewer">
     <iframe id="homeViewerFrame" src="model-viewer.html" title="Interactive exploded 3D model viewer" allowfullscreen></iframe>
-    <div class="hv-shield" id="hvShield" hidden><span>Tap to interact with the model</span></div>
+    <div class="hv-gutter" id="hvGutter" title="Scroll down" onclick="document.getElementById('homeHero').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
   </section>
 
   <!-- HERO -->
@@ -3632,42 +3640,6 @@
     if (thumb) thumb.textContent = useDark ? '🌙' : '☀️';
   })();
 
-
-  // ===== HOME VIEWER: scroll the page normally over the 3D viewer =====
-  (function () {
-    const frame = document.getElementById('homeViewerFrame');
-    const shield = document.getElementById('hvShield');
-    const section = document.getElementById('homeViewer');
-    if (!frame || !shield || !section) return;
-    const coarse = window.matchMedia('(pointer: coarse)').matches;
-
-    function useShield() {
-      // Fallback: page scrolls over the viewer until the user clicks it
-      shield.hidden = false;
-      shield.onclick = () => { shield.hidden = true; };
-      section.addEventListener('mouseleave', () => { shield.hidden = false; });
-      section.addEventListener('touchstart', e => { if (!shield.hidden && e.target !== shield) return; }, { passive: true });
-      document.addEventListener('scroll', () => {
-        const r = section.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) shield.hidden = false;
-      }, { passive: true });
-    }
-
-    frame.addEventListener('load', () => {
-      if (coarse) { useShield(); return; }
-      try {
-        const doc = frame.contentWindow.document; // throws if cross-origin
-        doc.addEventListener('wheel', e => {
-          if (e.ctrlKey) return;              // allow pinch / ctrl+wheel zoom
-          e.preventDefault();
-          e.stopImmediatePropagation();       // stop the model from zooming
-          window.scrollBy({ top: e.deltaY, left: 0, behavior: 'auto' });
-        }, { capture: true, passive: false });
-      } catch (err) {
-        useShield();
-      }
-    });
-  })();
 
   // ===== PAGE NAV =====
   function showPage(pageId) {
