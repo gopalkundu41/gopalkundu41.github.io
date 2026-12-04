@@ -40,7 +40,7 @@ body:not(.ready) #home{opacity:0;pointer-events:none}
 (function(){
   var theme="light";
   try{ theme=parent.document.documentElement.classList.contains("light")?"light":"dark"; }
-  catch(e){ try{ theme=localStorage.getItem("theme")==="dark"?"dark":"light"; }catch(_){} }
+  catch(e){ try{ var sv=localStorage.getItem("theme"); theme=sv?(sv==="dark"?"dark":"light"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"); }catch(_){} }
   var bg=theme==="dark"?"#0a0e18":"#f0f4f7";
   var r=document.documentElement.style;
   r.background=bg;
@@ -112,7 +112,7 @@ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=("NeutralToneMapping" in THREE)?THREE.NeutralToneMapping:THREE.ACESFilmicToneMapping; // keeps paint colours true
+renderer.toneMapping=THREE.ACESFilmicToneMapping; // filmic roll-off: bright paint no longer clips to flat neon
 renderer.toneMappingExposure=1.0;
 $("viewer").appendChild(renderer.domElement);
 
@@ -152,13 +152,13 @@ let fill=new THREE.DirectionalLight(0xdbe8ff,0.55);fill.position.set(-4,3,5);sce
 let rim=new THREE.DirectionalLight(0xffffff,.5);rim.position.set(0,4,-6);scene.add(rim);
 // Extra edge lights: separate dark parts (tyres, fork, rack) from a dark background.
 // Their positions follow the camera so the model is always well lit while orbiting.
-const rimL=new THREE.DirectionalLight(0x9fc2ff,0);scene.add(rimL);
-const rimR=new THREE.DirectionalLight(0x8feaf0,0);scene.add(rimR);
+const rimL=new THREE.DirectionalLight(0xeaf1ff,0);scene.add(rimL);
+const rimR=new THREE.DirectionalLight(0xfff1e2,0);scene.add(rimR);
 const topL=new THREE.DirectionalLight(0xffffff,0);topL.position.set(0,10,0);scene.add(topL);
 
 const LIGHTING={
- light:{exposure:1.0,env:0.8,hemi:0.8,key:1.6,fill:0.55,rim:0.5,rimLR:0,top:0},
- dark: {exposure:1.1,env:1.2,hemi:1.1,key:2.4,fill:1.1,rim:1.1,rimLR:1.5,top:0.9}
+ light:{exposure:1.0,env:1.0,hemi:0.35,key:1.5,fill:0.4,rim:0.5,rimLR:0,top:0},
+ dark: {exposure:0.95,env:1.0,hemi:0.3,key:1.7,fill:0.35,rim:0.8,rimLR:1.0,top:0.35}
 };
 function setLighting(theme){
  const L=LIGHTING[theme]||LIGHTING.light;
@@ -378,9 +378,9 @@ function paintShadow(theme){
  const grd=ctx.createRadialGradient(128,128,0,128,128,128);
  if(theme==="dark"){
    // soft cool light pool on the floor with a dark contact shadow under the bike
-   grd.addColorStop(0,"rgba(0,0,0,0.55)");
-   grd.addColorStop(0.28,"rgba(20,30,55,0.35)");
-   grd.addColorStop(0.55,"rgba(95,143,217,0.20)");
+   grd.addColorStop(0,"rgba(0,0,0,0.45)");
+   grd.addColorStop(0.28,"rgba(20,30,55,0.25)");
+   grd.addColorStop(0.55,"rgba(95,143,217,0.10)");
    grd.addColorStop(1,"rgba(95,143,217,0)");
  }else{
    grd.addColorStop(0,"rgba(0,0,0,0.32)");
@@ -407,6 +407,29 @@ function addContactShadow(box){
  scene.add(shadow);
 }
 
+// Glossy painted finish (clear-coat) for the coloured body parts, so highlights and
+// reflections look like real paint instead of a flat colour.
+const paintCache=new Map();
+function toPaint(mt){
+ if(!mt||!mt.isMeshStandardMaterial||mt.isMeshPhysicalMaterial||!mt.color)return mt;
+ if(paintCache.has(mt.uuid))return paintCache.get(mt.uuid);
+ const hsl={};mt.color.getHSL(hsl,THREE.SRGBColorSpace);
+ const isPaint=hsl.s>0.35&&hsl.l>0.3&&hsl.l<0.85&&mt.metalness<0.6&&!mt.transparent;
+ let out=mt;
+ if(isPaint){
+   const o={};
+   ["name","color","map","normalMap","roughnessMap","metalnessMap","aoMap","emissive","emissiveMap","alphaMap","side","vertexColors","flatShading","aoMapIntensity","emissiveIntensity"].forEach(k=>{if(mt[k]!==undefined&&mt[k]!==null)o[k]=mt[k]});
+   out=new THREE.MeshPhysicalMaterial(o);
+   if(mt.normalScale)out.normalScale.copy(mt.normalScale);
+   out.roughness=Math.min(Math.max(mt.roughness,0.3),0.55);
+   out.metalness=Math.min(mt.metalness,0.2);
+   out.clearcoat=1;
+   out.clearcoatRoughness=0.06;
+ }
+ paintCache.set(mt.uuid,out);
+ return out;
+}
+
 // ===== Realism: real-time soft shadows on the floor + texture quality =====
 let groundMat=null;
 function setupRealism(box){
@@ -424,6 +447,10 @@ function setupRealism(box){
  const maxAniso=renderer.capabilities.getMaxAnisotropy();
  meshes.forEach(m=>{
    m.castShadow=true;m.receiveShadow=true;
+   if(!Array.isArray(m.material)){
+     const pm=toPaint(m.material);
+     if(pm!==m.material){m.material=pm;originalMaterials.set(m,pm);}
+   }
    const mats=Array.isArray(m.material)?m.material:[m.material];
    mats.forEach(mt=>{
      ["map","normalMap","roughnessMap","metalnessMap","aoMap","emissiveMap"].forEach(k=>{
