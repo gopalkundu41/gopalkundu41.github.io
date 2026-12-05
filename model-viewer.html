@@ -109,7 +109,8 @@ camera.position.set(3,2.4,4);
 const renderer=new THREE.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true,powerPreference:"high-performance"});
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const COARSE=matchMedia("(pointer: coarse)").matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,COARSE?1.25:1.5));
 renderer.setSize(innerWidth,innerHeight);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping; // filmic roll-off: bright paint no longer clips to flat neon
@@ -261,6 +262,7 @@ function build(){
 }
 
 function restoreAllMaterials(){
+ invalidate();
  meshes.forEach(m=>{
    const original=originalMaterials.get(m);
    if(original)m.material=original;
@@ -268,6 +270,7 @@ function restoreAllMaterials(){
 }
 
 function setIsolation(index){
+ invalidate();
  meshes.forEach((m,i)=>{
    const original=originalMaterials.get(m);
    if(!original)return;
@@ -437,7 +440,7 @@ function setupRealism(box){
  key.target.position.copy(c);scene.add(key.target);
  key.position.set(c.x+r*0.9,c.y+r*1.8,c.z+r*1.1);
  key.castShadow=true;
- key.shadow.mapSize.set(2048,2048);
+ key.shadow.mapSize.set(COARSE?1024:2048,COARSE?1024:2048);
  const sc=key.shadow.camera;
  sc.left=-r*1.2;sc.right=r*1.2;sc.top=r*1.2;sc.bottom=-r*1.2;sc.near=r*0.1;sc.far=r*8;
  sc.updateProjectionMatrix();
@@ -485,49 +488,58 @@ function load(){
    modelSize=Math.max(...s.toArray())||1;
    addContactShadow(b);
    setupRealism(b);
+   renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 
    frameWhole();
    explode(0);
+   invalidate();
    // loader ends first, then the model is revealed - they never overlap
    Promise.resolve(window.__typeDone).then(()=>{
      $("loader").classList.add("done");
-     setTimeout(()=>document.body.classList.add("ready"),450);
+     setTimeout(()=>{document.body.classList.add("ready");invalidate();},450);
    });
    try{ if(parent!==window)parent.postMessage(JSON.stringify({type:"model-loaded"}),"*"); }catch(_){}
  },undefined,e=>{
    console.error(e);
-   $("loader").classList.add("done");document.body.classList.add("ready");
+   invalidate();$("loader").classList.add("done");document.body.classList.add("ready");
    showStatus("<b>Load failed.</b><br>"+(e.message||e));
  });
 }
 
 // Home view: restore every component, clear any selection and re-frame the whole model.
 $("home").onclick=()=>{
+ invalidate();
  explode(0);
  clearSelection();
  frameWhole();
 };
 
 addEventListener("resize",()=>{
+ invalidate();
  camera.aspect=innerWidth/innerHeight;
  camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 });
 
 let last=performance.now();
+// Render on demand: draw a frame only when the camera moved or something changed,
+// and not at all while the viewer is scrolled out of view or the tab is hidden.
+let needsRender=true,viewerVisible=true;
+function invalidate(){needsRender=true}
 function loop(now){
  requestAnimationFrame(loop);
- const dt=(now-last)/1000;last=now;
-
- controls.update();
+ if(!viewerVisible||document.hidden)return;
+ const moved=controls.update();
+ if(!moved&&!needsRender)return;
+ needsRender=false;
  if(root)updateClipping();
  followCamera();
  renderer.render(scene,camera);
 }
+document.addEventListener("visibilitychange",invalidate);
 
-// ===== Follow the portfolio's light / dark theme =====
-// The parent page sends {type:"theme", theme, bg}; we repaint the scene to match.
 function applyTheme(bg,theme){
+ invalidate();
  if(!bg||!CSS.supports("color",bg))return;
  currentTheme=theme==="dark"?"dark":"light";
  document.documentElement.style.setProperty("--ld",currentTheme==="dark"?"#b9c4de":"#46566b");
@@ -548,7 +560,9 @@ addEventListener("message",e=>{
  if(e.source!==parent)return;
  let d=e.data;
  if(typeof d==="string"){try{d=JSON.parse(d)}catch(_){return}}
- if(!d||d.type!=="theme")return;
+ if(!d)return;
+ if(d.type==="visibility"){viewerVisible=!!d.visible;if(viewerVisible)invalidate();return;}
+ if(d.type!=="theme")return;
  applyTheme(d.bg,d.theme);
 });
 // Tell the parent we're listening so it can send the current theme right away.
