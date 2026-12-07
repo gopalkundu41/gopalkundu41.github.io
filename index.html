@@ -2714,7 +2714,8 @@ nav{transition:box-shadow .3s ease,background .3s ease}
 .pv-title{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,5.5vw,4.4rem);line-height:1.04;letter-spacing:-.03em;color:var(--text);margin:.6rem 0 .9rem;max-width:20ch}
 .pv-sub{font-size:1.05rem;color:var(--text2)}
 .pv-stack{max-width:1400px;margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:1.1rem}
-.pv-stack img{width:100%;display:block;border-radius:12px;cursor:zoom-in;background:var(--bg3);box-shadow:0 2px 14px rgba(0,0,0,.14)}
+.pv-stack img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);margin:0 auto;object-fit:contain;border-radius:12px;cursor:zoom-in;background:var(--bg3);box-shadow:0 2px 14px rgba(0,0,0,.14)}
+@media(max-width:860px){.pv-stack img{max-height:calc(100dvh - 120px)}}
 .pv-stack .pm-embed{border-radius:12px;overflow:hidden}
 .pv-r{opacity:0;transform:translateY(42px) scale(.985);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .pv-r.in{opacity:1;transform:none}
@@ -4293,7 +4294,20 @@ nav{transition:box-shadow .3s ease,background .3s ease}
 // To add a model: copy one object below. Fields: title, market, url, price (optional),
 // desc, tags (array), image (optional URL), icon (emoji shown when there is no image).
 const SHOP_STORE_URL = 'https://www.cgtrader.com/designers/gopal-kundu'; // e.g. your CGTrader / marketplace profile link; leave '' to hide the button
-const wix = (id, ext, w, h) => `https://static.wixstatic.com/media/29ade1_${id}~mv2.${ext}/v1/fill/w_${w},h_${h},al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/29ade1_${id}~mv2.${ext}`;
+// Aladdin Model photos: loaded from images/shop/aladdin/ (run download-aladdin-images.py once to fetch them).
+// Until then each photo falls back to Aladdin's own server, so the shop never shows broken images.
+const ALADDIN = {
+  'aston-martin-db5': [['0e2e3ad4277742d4a0823aac4f1868f7','jpg'],['bf3d9bf062ac4c2d8c9e57add870c169','jpg'],['dca075fe94484722b58be30f65331500','jpg'],['e79e6497687242a0b6a9e6d853b0bee5','jpg'],['f4d20e46abce47a8a21ca84522c770a3','jpg'],['75298e5ecf0e457b9ed659f4d5257e12','jpg'],['40759acf040740fcac345ed645d0dffa','jpg'],['3e17c948e94b4b91a6960e9b822d607e','jpg']],
+  'pacific-p16': [['1226d664371c47b0902fc12af0443aa7','jpg'],['139e987bb3df42f5bbb4d92bf18bf52c','jpg'],['d81bbf8ddc25432d937f03b3d03c199f','jpeg'],['ebe15b1838144d8ba387bf6c79e19095','jpeg'],['facc66f0c4dc420f9d81a3a1b25c3fa7','jpeg'],['6639a2198ca042af8846b5ea62b953f0','jpeg'],['8974ebb9fbdc4c788c977dd9d5c40c64','jpeg'],['f3cedf0c936e40fe87599d34e9ec9963','jpeg']],
+  'bugatti-veyron': [['ad1d78e801954629bf0d4055c744c47b','jpg'],['cc14ff411fca4c53bc08299395c8bfa4','jpeg'],['cce9ca72e1e241dbadb92a53bc957669','png'],['1ad6f49ca7b240d78558086bc607daf1','webp'],['dbe3b94d89f64c3784d715dfa553d8c6','png']]
+};
+function aladdin(slug) {
+  const l = ALADDIN[slug];
+  return {
+    images: l.map((_, i) => `images/shop/aladdin/${slug}-${i + 1}.jpg`),
+    imagesRemote: l.map(([id, ext]) => `https://static.wixstatic.com/media/29ade1_${id}~mv2.${ext}/v1/fit/w_1000,h_1000,q_90/file.jpg`)
+  };
+}
 const SHOP_ITEMS = [
   {
     title: '00137 1/24 Aston Martin DB5 James Bond',
@@ -4302,17 +4316,7 @@ const SHOP_ITEMS = [
     price: '$29.99',
     desc: '1/24 scale print-ready model for resin 3D printers, with online slicing and an assembly guide.',
     tags: ['1/24 scale', 'Resin 3D print', 'Car'],
-    image: 'https://static.wixstatic.com/media/29ade1_0e2e3ad4277742d4a0823aac4f1868f7~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg',
-    images: [
-      'https://static.wixstatic.com/media/29ade1_0e2e3ad4277742d4a0823aac4f1868f7~mv2.jpg/v1/fit/w_700,h_700,q_90/file.jpg',
-      wix('bf3d9bf062ac4c2d8c9e57add870c169','jpg',980,484),
-      wix('dca075fe94484722b58be30f65331500','jpg',980,485),
-      wix('e79e6497687242a0b6a9e6d853b0bee5','jpg',980,479),
-      wix('f4d20e46abce47a8a21ca84522c770a3','jpg',980,474),
-      wix('75298e5ecf0e457b9ed659f4d5257e12','jpg',980,485),
-      wix('40759acf040740fcac345ed645d0dffa','jpg',980,482),
-      wix('3e17c948e94b4b91a6960e9b822d607e','jpg',980,482)
-    ],
+    ...aladdin('aston-martin-db5'),
     icon: '🚗'
   },
   {
@@ -4322,17 +4326,7 @@ const SHOP_ITEMS = [
     price: '$49.99',
     desc: '1/35 scale Pacific P16 logging truck, print-ready for resin printers with online slicing and an assembly guide.',
     tags: ['1/35 scale', 'Resin 3D print', 'Truck'],
-    image: 'https://static.wixstatic.com/media/29ade1_1226d664371c47b0902fc12af0443aa7~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg',
-    images: [
-      'https://static.wixstatic.com/media/29ade1_1226d664371c47b0902fc12af0443aa7~mv2.jpg/v1/fit/w_700,h_700,q_90/file.jpg',
-      wix('139e987bb3df42f5bbb4d92bf18bf52c','jpg',870,870),
-      wix('d81bbf8ddc25432d937f03b3d03c199f','jpeg',980,980),
-      wix('ebe15b1838144d8ba387bf6c79e19095','jpeg',980,649),
-      wix('facc66f0c4dc420f9d81a3a1b25c3fa7','jpeg',980,649),
-      wix('6639a2198ca042af8846b5ea62b953f0','jpeg',980,649),
-      wix('8974ebb9fbdc4c788c977dd9d5c40c64','jpeg',980,649),
-      wix('f3cedf0c936e40fe87599d34e9ec9963','jpeg',980,649)
-    ],
+    ...aladdin('pacific-p16'),
     icon: '🚚'
   },
   {
@@ -4342,14 +4336,7 @@ const SHOP_ITEMS = [
     price: '$19.99',
     desc: '1/24 scale Bugatti Veyron facelift, print-ready for resin printers with online slicing and an assembly guide.',
     tags: ['1/24 scale', 'Resin 3D print', 'Car'],
-    image: 'https://static.wixstatic.com/media/29ade1_ad1d78e801954629bf0d4055c744c47b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg',
-    images: [
-      'https://static.wixstatic.com/media/29ade1_ad1d78e801954629bf0d4055c744c47b~mv2.jpg/v1/fit/w_700,h_700,q_90/file.jpg',
-      wix('cc14ff411fca4c53bc08299395c8bfa4','jpeg',980,654),
-      wix('cce9ca72e1e241dbadb92a53bc957669','png',980,572),
-      wix('1ad6f49ca7b240d78558086bc607daf1','webp',980,653),
-      wix('dbe3b94d89f64c3784d715dfa553d8c6','png',980,657)
-    ],
+    ...aladdin('bugatti-veyron'),
     icon: '🏎️'
   },
   {
@@ -4403,6 +4390,11 @@ const SHOP_ITEMS = [
     icon: '⛑️'
   }
 ];
+// if a local photo is missing, try the remote copy once, then hide the image (the emoji shows instead)
+window.shopImgErr = function (im) {
+  if (im.dataset.remote && !im.dataset.fb) { im.dataset.fb = '1'; im.src = im.dataset.remote; }
+  else { im.style.display = 'none'; }
+};
 (function () {
   const grid = document.getElementById('shopGrid');
   if (!grid) return;
@@ -4412,7 +4404,7 @@ const SHOP_ITEMS = [
     const gal = imgs.length > 1;
     return `
     <a class="shop-card" href="${e(p.url)}" target="_blank" rel="noopener" data-k="${k}" data-i="0">
-      <div class="shop-thumb${gal ? ' gal' : ''}${imgs.length ? ' has-img' : ''}">${e(p.icon || '📦')}${imgs.length ? `<img src="${e(imgs[0])}" alt="${e(p.title)}" loading="lazy" onerror="this.style.display='none'" />` : ''}<span class="shop-badge">${e(p.market)}</span>${gal ? `<button type="button" class="sg-btn sg-prev" data-dir="-1" aria-label="Previous photo">‹</button><button type="button" class="sg-btn sg-next" data-dir="1" aria-label="Next photo">›</button><span class="sg-count">1 / ${imgs.length}</span>` : ''}</div>
+      <div class="shop-thumb${gal ? ' gal' : ''}${imgs.length ? ' has-img' : ''}">${e(p.icon || '📦')}${imgs.length ? `<img src="${e(imgs[0])}" alt="${e(p.title)}" loading="lazy" data-remote="${e((p.imagesRemote || [])[0] || '')}" onerror="shopImgErr(this)" />` : ''}<span class="shop-badge">${e(p.market)}</span>${gal ? `<button type="button" class="sg-btn sg-prev" data-dir="-1" aria-label="Previous photo">‹</button><button type="button" class="sg-btn sg-next" data-dir="1" aria-label="Next photo">›</button><span class="sg-count">1 / ${imgs.length}</span>` : ''}</div>
       <div class="shop-body">
         <h3>${e(p.title)}</h3>
         <p>${e(p.desc)}</p>
@@ -4431,7 +4423,7 @@ const SHOP_ITEMS = [
     const i = (+card.dataset.i + (+btn.dataset.dir) + n) % n;
     card.dataset.i = i;
     const im = card.querySelector('.shop-thumb img');
-    im.style.display = ''; im.src = imgs[i];
+    im.style.display = ''; im.dataset.fb = ''; im.dataset.remote = (p.imagesRemote || [])[i] || ''; im.src = imgs[i];
     card.querySelector('.sg-count').textContent = (i + 1) + ' / ' + n;
   });
   const sb = document.getElementById('shopStoreBtn');
