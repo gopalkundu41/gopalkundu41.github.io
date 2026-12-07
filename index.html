@@ -2731,6 +2731,34 @@ nav{transition:box-shadow .3s ease,background .3s ease}
 .pv-next:hover b{color:var(--teal);transform:translateX(8px)}.pv-next:hover i{transform:translateX(10px)}
 @media(max-width:860px){.pv-main{grid-template-columns:1fr}.pv-side{position:static}.pv-back-t{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv,.pv-r{opacity:1!important;transform:none!important}}
+
+/* ===== SHOP ===== */
+.shop-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.shop-head p{color:var(--text2);max-width:560px;margin-top:.75rem;line-height:1.6}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+@media(max-width:980px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shop-grid{grid-template-columns:1fr}}
+.shop-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .35s;color:inherit;text-decoration:none}
+.shop-card:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.shop-thumb{aspect-ratio:4/3;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:2.6rem;overflow:hidden;position:relative}
+.shop-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shop-thumb.gal img{object-fit:contain}
+.shop-thumb.has-img{background:#fff}
+.sg-btn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.2rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .2s,transform .2s;z-index:2;padding:0}
+.sg-btn:hover{opacity:1;transform:translateY(-50%) scale(1.08)}
+.sg-prev{left:8px}.sg-next{right:8px}
+.sg-count{position:absolute;right:10px;bottom:10px;font-size:.7rem;padding:3px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text2);z-index:2}
+.shop-badge{position:absolute;top:10px;left:10px;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text2)}
+.shop-body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.shop-body h3{font-size:1.05rem;line-height:1.3;margin:0}
+.shop-body p{color:var(--text2);font-size:.88rem;line-height:1.55;margin:0}
+.shop-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.shop-tags span{font-size:.7rem;padding:3px 8px;border-radius:6px;background:var(--bg3);color:var(--text2);border:1px solid var(--border)}
+.shop-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:.5rem;font-size:.9rem}
+.shop-price{font-weight:700}
+.shop-go{color:var(--teal);font-weight:600}
+.shop-note{margin-top:2rem;color:var(--text2);font-size:.9rem}
+.shop-note a{color:var(--teal);cursor:pointer}
 </style>
 </head>
 <body>
@@ -2757,6 +2785,7 @@ nav{transition:box-shadow .3s ease,background .3s ease}
     <li><a onclick="showPage('education')" data-page="education">Education</a></li>
     <li><a onclick="showPage('experience')" data-page="experience">Experience</a></li>
     <li><a onclick="showPage('projects')" data-page="projects">Projects</a></li>
+    <li><a onclick="showPage('shop')" data-page="shop">Shop</a></li>
   </ul>
   <div class="nav-right">
     <a class="nav-cta" onclick="showPage('contact')" data-page="contact">Contact Me</a>
@@ -2777,6 +2806,7 @@ nav{transition:box-shadow .3s ease,background .3s ease}
   <a onclick="closeMenu(); showPage('education')">Education</a>
   <a onclick="closeMenu(); showPage('experience')">Experience</a>
   <a onclick="closeMenu(); showPage('projects')">Projects</a>
+  <a onclick="closeMenu(); showPage('shop')">Shop</a>
   <a onclick="closeMenu(); showPage('contact')">Contact Me</a>
 </div>
 
@@ -3238,6 +3268,22 @@ nav{transition:box-shadow .3s ease,background .3s ease}
   </div>
 </div>
 
+<!-- ==================== SHOP PAGE ==================== -->
+<div id="page-shop" class="page">
+  <div class="section">
+    <div class="shop-head">
+      <div>
+        <div class="section-label">Shop</div>
+        <h2 class="section-title">3D models for sale</h2>
+        <p>Production-grade CAD models I've published on 3D marketplaces. Open any listing to see the full details, file formats and license.</p>
+      </div>
+      <a id="shopStoreBtn" class="btn btn-ghost" target="_blank" rel="noopener" style="display:none">Visit my store →</a>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+    <p class="shop-note">Need something custom or a different file format? <a onclick="showPage('contact')">Get in touch</a>.</p>
+  </div>
+</div>
+
 <!-- ==================== WHY ME + CTA (after Projects) ==================== -->
 <div id="page-why">
   <!-- WHY CHOOSE ME -->
@@ -3397,6 +3443,7 @@ nav{transition:box-shadow .3s ease,background .3s ease}
       <a onclick="showPage('education')">Education</a>
       <a onclick="showPage('experience')">Experience</a>
       <a onclick="showPage('projects')">Projects</a>
+      <a onclick="showPage('shop')">Shop</a>
       <a onclick="showPage('contact')">Contact Me</a>
     </div>
   </div>
@@ -4239,6 +4286,156 @@ nav{transition:box-shadow .3s ease,background .3s ease}
     const t = parseFloat(el.dataset.target), s = el.dataset.suffix || '', d = parseInt(el.dataset.decimals || '0', 10), t0 = performance.now();
     (function f(n) { const k = Math.min(1, (n - t0) / 1400); el.textContent = (t * (1 - Math.pow(1 - k, 3))).toFixed(d) + s; if (k < 1) requestAnimationFrame(f); })(t0);
   });
+})();
+</script>
+<script>
+// ===== SHOP =====
+// To add a model: copy one object below. Fields: title, market, url, price (optional),
+// desc, tags (array), image (optional URL), icon (emoji shown when there is no image).
+const SHOP_STORE_URL = 'https://www.cgtrader.com/designers/gopal-kundu'; // e.g. your CGTrader / marketplace profile link; leave '' to hide the button
+const wix = (id, ext, w, h) => `https://static.wixstatic.com/media/29ade1_${id}~mv2.${ext}/v1/fill/w_${w},h_${h},al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/29ade1_${id}~mv2.${ext}`;
+const SHOP_ITEMS = [
+  {
+    title: '00137 1/24 Aston Martin DB5 James Bond',
+    market: 'Aladdin Model',
+    url: 'https://www.aladdinmodel.com/product-page/1-24-aston-martin-db5-james-bond',
+    price: '$29.99',
+    desc: '1/24 scale print-ready model for resin 3D printers, with online slicing and an assembly guide.',
+    tags: ['1/24 scale', 'Resin 3D print', 'Car'],
+    image: 'https://static.wixstatic.com/media/29ade1_0e2e3ad4277742d4a0823aac4f1868f7~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg',
+    images: [
+      'https://static.wixstatic.com/media/29ade1_0e2e3ad4277742d4a0823aac4f1868f7~mv2.jpg/v1/fit/w_700,h_700,q_90/file.jpg',
+      wix('bf3d9bf062ac4c2d8c9e57add870c169','jpg',980,484),
+      wix('dca075fe94484722b58be30f65331500','jpg',980,485),
+      wix('e79e6497687242a0b6a9e6d853b0bee5','jpg',980,479),
+      wix('f4d20e46abce47a8a21ca84522c770a3','jpg',980,474),
+      wix('75298e5ecf0e457b9ed659f4d5257e12','jpg',980,485),
+      wix('40759acf040740fcac345ed645d0dffa','jpg',980,482),
+      wix('3e17c948e94b4b91a6960e9b822d607e','jpg',980,482)
+    ],
+    icon: '🚗'
+  },
+  {
+    title: '00184 1/35 Pacific P16',
+    market: 'Aladdin Model',
+    url: 'https://www.aladdinmodel.com/product-page/1-35-pacific-p16',
+    price: '$49.99',
+    desc: '1/35 scale Pacific P16 logging truck, print-ready for resin printers with online slicing and an assembly guide.',
+    tags: ['1/35 scale', 'Resin 3D print', 'Truck'],
+    image: 'https://static.wixstatic.com/media/29ade1_1226d664371c47b0902fc12af0443aa7~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg',
+    images: [
+      'https://static.wixstatic.com/media/29ade1_1226d664371c47b0902fc12af0443aa7~mv2.jpg/v1/fit/w_700,h_700,q_90/file.jpg',
+      wix('139e987bb3df42f5bbb4d92bf18bf52c','jpg',870,870),
+      wix('d81bbf8ddc25432d937f03b3d03c199f','jpeg',980,980),
+      wix('ebe15b1838144d8ba387bf6c79e19095','jpeg',980,649),
+      wix('facc66f0c4dc420f9d81a3a1b25c3fa7','jpeg',980,649),
+      wix('6639a2198ca042af8846b5ea62b953f0','jpeg',980,649),
+      wix('8974ebb9fbdc4c788c977dd9d5c40c64','jpeg',980,649),
+      wix('f3cedf0c936e40fe87599d34e9ec9963','jpeg',980,649)
+    ],
+    icon: '🚚'
+  },
+  {
+    title: '1/24 Bugatti Veyron Facelift',
+    market: 'Aladdin Model',
+    url: 'https://www.aladdinmodel.com/product-page/1-24-bugatti-veyron-facelift',
+    price: '$19.99',
+    desc: '1/24 scale Bugatti Veyron facelift, print-ready for resin printers with online slicing and an assembly guide.',
+    tags: ['1/24 scale', 'Resin 3D print', 'Car'],
+    image: 'https://static.wixstatic.com/media/29ade1_ad1d78e801954629bf0d4055c744c47b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg',
+    images: [
+      'https://static.wixstatic.com/media/29ade1_ad1d78e801954629bf0d4055c744c47b~mv2.jpg/v1/fit/w_700,h_700,q_90/file.jpg',
+      wix('cc14ff411fca4c53bc08299395c8bfa4','jpeg',980,654),
+      wix('cce9ca72e1e241dbadb92a53bc957669','png',980,572),
+      wix('1ad6f49ca7b240d78558086bc607daf1','webp',980,653),
+      wix('dbe3b94d89f64c3784d715dfa553d8c6','png',980,657)
+    ],
+    icon: '🏎️'
+  },
+  {
+    title: 'Gogoro eeyo Bicycle Model',
+    image: 'images/shop/gogoro-eeyo-bicycle.webp',
+    market: 'CGTrader',
+    url: 'https://www.cgtrader.com/3d-models/vehicle/bicycle/bicycle-model-5',
+    price: '$40',
+    desc: 'Complete bicycle assembly modeled in SolidWorks.',
+    tags: ['SolidWorks', 'STL', 'IGES'],
+    icon: '🚲'
+  },
+  {
+    title: 'Mountain Bike',
+    image: 'images/shop/mountain-bike.webp',
+    market: 'CGTrader',
+    url: 'https://www.cgtrader.com/3d-models/vehicle/other/moun-5f4c1248-3dbe-4fb7-ab6c-58d6a3e5f1c5',
+    price: '$30',
+    desc: 'Mountain bike designed for off-road cycling. Opens directly in SolidWorks.',
+    tags: ['SolidWorks', 'SLDPRT', 'STEP', 'IGES', 'STL'],
+    icon: '🚵'
+  },
+  {
+    title: 'Dirt Electric Bike (3D Print Model)',
+    image: 'images/shop/dirt-electric-bike.webp',
+    market: 'CGTrader',
+    url: 'https://www.cgtrader.com/3d-print-models/hobby-diy/mechanical-parts/dirt-electric-bike',
+    price: '$30',
+    desc: 'Dirt electric bike with frame, wheels and motor, modeled part by part in SolidWorks and ready for 3D printing.',
+    tags: ['3D Print', 'STL', 'SolidWorks'],
+    icon: '🏍️'
+  },
+  {
+    title: 'Mountain Bike 2',
+    image: 'images/shop/mountain-bike-2.webp',
+    market: 'CGTrader',
+    url: 'https://www.cgtrader.com/3d-models/vehicle/bicycle/mountain-bike-b0660c17-9c6a-4c36-bb62-9147567a94d9',
+    price: '',
+    desc: 'Second mountain bike model, listed on CGTrader as animated and rigged.',
+    tags: ['Bicycle', 'Animated', 'Rigged'],
+    icon: '🚵'
+  },
+  {
+    title: 'Helmet Pair (3D Print Model)',
+    image: 'images/shop/helmet-pair.webp',
+    market: 'CGTrader',
+    url: 'https://www.cgtrader.com/3d-print-models/fashion/other/helmet-409f3268-603f-40d2-adc4-fdc41d3381d2',
+    price: '$30',
+    desc: 'Pair of helmets designed in SolidWorks, ready for 3D printing.',
+    tags: ['3D Print', 'SolidWorks', 'STEP', 'OBJ'],
+    icon: '⛑️'
+  }
+];
+(function () {
+  const grid = document.getElementById('shopGrid');
+  if (!grid) return;
+  const e = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  grid.innerHTML = SHOP_ITEMS.map((p, k) => {
+    const imgs = (p.images && p.images.length ? p.images : (p.image ? [p.image] : []));
+    const gal = imgs.length > 1;
+    return `
+    <a class="shop-card" href="${e(p.url)}" target="_blank" rel="noopener" data-k="${k}" data-i="0">
+      <div class="shop-thumb${gal ? ' gal' : ''}${imgs.length ? ' has-img' : ''}">${e(p.icon || '📦')}${imgs.length ? `<img src="${e(imgs[0])}" alt="${e(p.title)}" loading="lazy" onerror="this.style.display='none'" />` : ''}<span class="shop-badge">${e(p.market)}</span>${gal ? `<button type="button" class="sg-btn sg-prev" data-dir="-1" aria-label="Previous photo">‹</button><button type="button" class="sg-btn sg-next" data-dir="1" aria-label="Next photo">›</button><span class="sg-count">1 / ${imgs.length}</span>` : ''}</div>
+      <div class="shop-body">
+        <h3>${e(p.title)}</h3>
+        <p>${e(p.desc)}</p>
+        <div class="shop-tags">${(p.tags || []).map(x => `<span>${e(x)}</span>`).join('')}</div>
+        <div class="shop-foot"><span class="shop-price">${e(p.price || 'See listing')}</span><span class="shop-go">View on ${e(p.market)} →</span></div>
+      </div>
+    </a>`;
+  }).join('');
+  // photo gallery arrows (don't follow the card link)
+  grid.addEventListener('click', ev => {
+    const btn = ev.target.closest('.sg-btn');
+    if (!btn) return;
+    ev.preventDefault(); ev.stopPropagation();
+    const card = btn.closest('.shop-card'), p = SHOP_ITEMS[+card.dataset.k];
+    const imgs = p.images, n = imgs.length;
+    const i = (+card.dataset.i + (+btn.dataset.dir) + n) % n;
+    card.dataset.i = i;
+    const im = card.querySelector('.shop-thumb img');
+    im.style.display = ''; im.src = imgs[i];
+    card.querySelector('.sg-count').textContent = (i + 1) + ' / ' + n;
+  });
+  const sb = document.getElementById('shopStoreBtn');
+  if (sb && SHOP_STORE_URL) { sb.href = SHOP_STORE_URL; sb.style.display = ''; }
 })();
 </script>
 </body>
