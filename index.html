@@ -1013,7 +1013,7 @@
     }
 
     /* ===== WHY CHOOSE ME SECTION ===== */
-    #page-home .why-section {
+    .why-section {
       background: var(--bg2);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
@@ -2671,6 +2671,12 @@
     .pr-row.is-cert .pr-media,.pr-row.is-cert .pr-main{min-height:230px}
     .pr-row.is-cert .pr-main-img{object-fit:contain;background:var(--bg3);padding:10px}
     .pr-row.is-cert:hover .pr-main-img{transform:none}
+    /* same project image size in every row, whatever the text height next to it */
+    @media(min-width:861px){
+      .pr-row .pr-media{min-height:300px;align-items:center}
+      .pr-row .pr-main{height:300px;min-height:300px}
+      .pr-row .pr-thumbs{align-self:stretch}
+    }
     /* same certificate size in every row, whatever the text height next to it */
     @media(min-width:861px){
       .pr-row.is-cert .pr-media{min-height:340px;align-items:center}
@@ -3991,7 +3997,7 @@ nav{transition:box-shadow .3s ease,background .3s ease}
         if (counters.length) animateCounters(counters);
       });
     }, { threshold: 0.08 });
-    document.querySelectorAll('.page .fade-in').forEach(el => observer.observe(el));
+    document.querySelectorAll('.page .fade-in, #page-why .fade-in').forEach(el => observer.observe(el));
   }
 
   function animateBars() {
