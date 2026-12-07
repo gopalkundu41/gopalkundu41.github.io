@@ -147,6 +147,40 @@ controls.addEventListener("end",()=>{
  },2500);
 });
 
+// ---- Smooth (eased) wheel / trackpad zoom ----
+// OrbitControls applies each wheel notch instantly, which feels steppy.
+// Intercept the wheel, accumulate a goal distance, and ease toward it every
+// frame (frame-rate independent). Touch pinch is still handled by OrbitControls.
+let zoomGoal=null,zoomLast=0,zoomT=0;
+const _zdir=new THREE.Vector3();
+function onWheelZoom(e){
+ e.preventDefault();e.stopPropagation();
+ if(!root)return;
+ let dy=e.deltaY;
+ if(e.deltaMode===1)dy*=16;else if(e.deltaMode===2)dy*=innerHeight;
+ dy=Math.max(-240,Math.min(240,dy))*(e.ctrlKey?0.01:0.0016);
+ const cur=camera.position.distanceTo(controls.target);
+ if(zoomGoal===null||Math.abs(cur-zoomLast)>cur*.002){zoomGoal=cur;zoomT=performance.now()}
+ zoomGoal=Math.min(controls.maxDistance||Infinity,Math.max(controls.minDistance||1e-6,zoomGoal*Math.exp(dy)));
+ controls.autoRotate=false;
+ if(resumeAutoRotateTimer)clearTimeout(resumeAutoRotateTimer);
+ resumeAutoRotateTimer=setTimeout(()=>{if(selectedIndex===-1)controls.autoRotate=true},2500);
+ invalidate();
+}
+$("viewer").addEventListener("wheel",onWheelZoom,{passive:false,capture:true});
+function stepZoom(now){
+ if(zoomGoal===null)return false;
+ const dt=Math.min(now-zoomT,50)||16;zoomT=now;
+ const cur=camera.position.distanceTo(controls.target);
+ if(Math.abs(cur-zoomLast)>cur*.002){zoomGoal=null;return false} // something else moved the camera
+ let next=cur+(zoomGoal-cur)*(1-Math.exp(-dt/90));
+ if(Math.abs(zoomGoal-next)<zoomGoal*.0008){next=zoomGoal;zoomGoal=null}
+ _zdir.copy(camera.position).sub(controls.target).normalize();
+ camera.position.copy(controls.target).addScaledVector(_zdir,next);
+ zoomLast=next;
+ return true;
+}
+
 const hemi=new THREE.HemisphereLight(0xfff6e8,0x9099a3,0.8);scene.add(hemi);
 let key=new THREE.DirectionalLight(0xfff4e0,1.6);key.position.set(4,6,8);scene.add(key);
 let fill=new THREE.DirectionalLight(0xdbe8ff,0.55);fill.position.set(-4,3,5);scene.add(fill);
@@ -529,7 +563,8 @@ function invalidate(){needsRender=true}
 function loop(now){
  requestAnimationFrame(loop);
  if(!viewerVisible||document.hidden)return;
- const moved=controls.update();
+ const zoomed=stepZoom(now);
+ const moved=controls.update()||zoomed;
  if(!moved&&!needsRender)return;
  needsRender=false;
  if(root)updateClipping();
