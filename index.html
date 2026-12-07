@@ -2671,6 +2671,12 @@
     .pr-row.is-cert .pr-media,.pr-row.is-cert .pr-main{min-height:230px}
     .pr-row.is-cert .pr-main-img{object-fit:contain;background:var(--bg3);padding:10px}
     .pr-row.is-cert:hover .pr-main-img{transform:none}
+    /* same certificate size in every row, whatever the text height next to it */
+    @media(min-width:861px){
+      .pr-row.is-cert .pr-media{min-height:340px;align-items:center}
+      .pr-row.is-cert .pr-main{height:340px;min-height:340px}
+      .pr-row.is-cert .pr-thumbs{align-self:stretch}
+    }
 
 
     #resumeLink{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none}
