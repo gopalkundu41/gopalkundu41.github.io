@@ -26,16 +26,10 @@ body:not(.ready) #home{opacity:0;pointer-events:none}
 #loader .ld{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.6vw,22px)}
 #loader .ld-logo{position:relative;width:clamp(120px,30vw,210px);aspect-ratio:480/311;background:var(--logo) center/contain no-repeat;filter:drop-shadow(0 6px 22px rgba(60,110,200,.35));animation:ldIn .9s cubic-bezier(.2,.8,.2,1) both,ldFloat 3.2s ease-in-out .9s infinite}
 #loader .ld-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%) 150% 0/260% 100% no-repeat;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;animation:ldShine 2.4s ease-in-out 1s infinite}
-#loader .tw{display:inline-flex;align-items:center;font-size:clamp(17px,3.4vw,26px);font-weight:600;letter-spacing:.04em;line-height:1.15;white-space:nowrap;color:var(--lt,#18262f);min-height:1.15em}
-#loader .cur{display:inline-block;width:.07em;height:.9em;margin-left:.08em;background:var(--ac,#042d65);border-radius:2px;animation:blink 1s steps(1) infinite}
-#loader .ld-bar{width:clamp(120px,24vw,190px);height:3px;border-radius:3px;background:rgba(127,127,127,.28);overflow:hidden}
-#loader .ld-bar i{display:block;height:100%;width:42%;border-radius:3px;background:var(--ac,#042d65);animation:ldBar 1.3s ease-in-out infinite}
-@keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
 @keyframes ldIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 @keyframes ldFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes ldShine{from{background-position:150% 0}to{background-position:-50% 0}}
-@keyframes ldBar{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
-@media (prefers-reduced-motion:reduce){#loader .cur,#loader .ld-logo,#loader .ld-logo::after,#loader .ld-bar i{animation:none}#loader .ld-bar i{width:100%}}
+@media (prefers-reduced-motion:reduce){#loader .ld-logo,#loader .ld-logo::after{animation:none}}
 #status{position:fixed;right:14px;top:14px;max-width:260px;background:#15191ddd;border:1px solid #343a42;border-radius:7px;padding:8px 10px;font-size:11px;color:#a3abb5;line-height:1.45;display:none}
 #status.show{display:block}
 #viewer.selecting{cursor:crosshair}
@@ -84,21 +78,13 @@ body:not(.ready) #home{opacity:0;pointer-events:none}
 <div id="loader" aria-live="polite">
   <div class="ld">
     <div class="ld-logo" role="img" aria-label="GK logo"></div>
-    <div class="tw" aria-label="Gopal Kundu"><span id="typed"></span><span class="cur"></span></div>
-    <div class="ld-bar"><i></i></div>
   </div>
 </div>
 <script>
-// Types the name while the 3D model loads. window.__typeDone resolves once the name is fully typed.
+// Keeps the logo on screen for a moment while the 3D model loads. window.__typeDone resolves when that minimum time has passed.
 (function(){
-  var el=document.getElementById('typed'),txt='Gopal Kundu',i=0;
-  window.__typeDone=new Promise(function(res){
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=txt;res();return;}
-    (function step(){
-      if(i<=txt.length){ el.textContent=txt.slice(0,i); i++; setTimeout(step,i===1?350:90+Math.random()*80); }
-      else setTimeout(res,400);
-    })();
-  });
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__typeDone=new Promise(function(res){ setTimeout(res,reduce?200:1900); });
 })();
 </script>
 
