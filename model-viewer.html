@@ -16,6 +16,15 @@
 #home:hover{background:#2a323b;transform:translateX(-50%) scale(1.06)}
 #home:active{transform:translateX(-50%) scale(.96)}
 #home svg{width:21px;height:21px}
+#swatches{position:fixed;left:14px;bottom:22px;display:flex;align-items:center;gap:9px;padding:8px 11px;
+  background:#15191fe8;border:1px solid #343a42;border-radius:999px;backdrop-filter:blur(6px);
+  transition:opacity .5s .2s}
+body:not(.ready) #swatches{opacity:0;pointer-events:none}
+#swatches button{width:22px;height:22px;padding:0;border-radius:50%;cursor:pointer;background:var(--c);
+  border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);transition:transform .15s,box-shadow .15s}
+#swatches button:hover{transform:scale(1.15)}
+#swatches button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 2px #15191f,0 0 0 3.5px #fff}
+#swatches button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #viewer canvas{opacity:0;transition:opacity .7s ease}
 body.ready #viewer canvas{opacity:1}
 #loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s;font-family:'Outfit','Segoe UI',Arial,sans-serif;padding:0 16px}
@@ -36,6 +45,8 @@ body:not(.ready) #home{opacity:0;pointer-events:none}
 
 @media (max-width:600px){
   #home{width:42px;height:42px;bottom:16px}
+  #swatches{left:8px;bottom:16px;flex-direction:column;gap:9px;padding:10px 7px;border-radius:999px}
+  #swatches button{width:18px;height:18px}
   #status{font-size:9.5px;padding:6px 8px;right:8px;top:8px;max-width:44vw}
 }
 </style>
@@ -467,6 +478,36 @@ function toPaint(mt){
  return out;
 }
 
+// ===== Colour swatches: recolour the painted body parts (frame, fenders) =====
+function initSwatches(){
+ const paints=[...paintCache.values()].filter(m=>m.isMeshPhysicalMaterial&&m.clearcoat===1);
+ if(!paints.length)return;
+ const orig=paints.map(m=>m.color.clone());
+ const opts=[
+   {n:"Original",hex:"#"+orig[0].getHexString(),keep:true},
+   {n:"Red",hex:"#5c070b",sw:"#c9353b"},
+   {n:"Orange",hex:"#a83204",sw:"#ee6b36"},
+   {n:"Blue",hex:"#0a2478",sw:"#3552d6"},
+   {n:"Black",hex:"#030304",sw:"#2b2c30"},
+   {n:"White",hex:"#e9ecef"}
+ ];
+ const wrap=document.createElement("div");
+ wrap.id="swatches";wrap.setAttribute("role","group");wrap.setAttribute("aria-label","Bike colour");
+ opts.forEach((o,i)=>{
+   const b=document.createElement("button");
+   b.type="button";b.title=o.n;b.setAttribute("aria-label",o.n+" colour");
+   b.style.setProperty("--c",o.sw||o.hex);
+   b.setAttribute("aria-pressed",i===0?"true":"false");
+   b.addEventListener("click",()=>{
+     paints.forEach((m,j)=>{if(o.keep)m.color.copy(orig[j]);else m.color.set(o.hex)});
+     wrap.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+     invalidate();
+   });
+   wrap.appendChild(b);
+ });
+ document.body.appendChild(wrap);
+}
+
 // ===== Realism: real-time soft shadows on the floor + texture quality =====
 let groundMat=null;
 function setupRealism(box){
@@ -522,6 +563,7 @@ function load(){
    modelSize=Math.max(...s.toArray())||1;
    addContactShadow(b);
    setupRealism(b);
+   initSwatches();
    renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 
    frameWhole();
