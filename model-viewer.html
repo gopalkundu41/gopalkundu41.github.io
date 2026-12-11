@@ -17,11 +17,11 @@
 #home:active{transform:translateX(-50%) scale(.96)}
 #home svg{width:21px;height:21px}
 /* ---- colour picker: one small spinning button that fans the swatches out ---- */
-#swatches{position:fixed;left:14px;bottom:22px;display:flex;align-items:center;padding:6px;
+#swatches{position:fixed;right:14px;bottom:22px;display:flex;flex-direction:row-reverse;align-items:center;padding:6px;
   background:#15191fe8;border:1px solid #343a42;border-radius:999px;backdrop-filter:blur(6px);
   transition:opacity .5s .2s,padding .4s cubic-bezier(.3,.7,.2,1)}
 body:not(.ready) #swatches{opacity:0;pointer-events:none}
-#swatches.open{padding:6px 12px 6px 6px}
+#swatches.open{padding:6px 6px 6px 12px}
 #sw-toggle{position:relative;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:50%;cursor:pointer;
   background:conic-gradient(#ff3b30,#ffcc00,#34c759,#00c7ff,#5856ff,#ff2d92,#ff3b30);
   animation:swSpin 7s linear infinite;transition:transform .2s}
@@ -31,11 +31,11 @@ body:not(.ready) #swatches{opacity:0;pointer-events:none}
 #sw-toggle::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none}
 #swatches:not(.seen) #sw-toggle::after{animation:swPing 1.8s ease-out 1.4s 3}
 #swatches.open #sw-toggle{animation-play-state:paused}
-#sw-row{display:flex;align-items:center;gap:9px;overflow:hidden;max-width:0;margin-left:0;padding:6px 0;margin-top:-6px;margin-bottom:-6px;
+#sw-row{display:flex;flex-direction:row-reverse;align-items:center;gap:9px;overflow:hidden;max-width:0;margin-right:0;padding:6px 0;margin-top:-6px;margin-bottom:-6px;
   visibility:hidden;transition:max-width .5s cubic-bezier(.3,.7,.2,1),margin .5s,padding .5s,visibility 0s .5s}
-#swatches.open #sw-row{max-width:300px;margin-left:11px;padding:6px 5px;visibility:visible;
+#swatches.open #sw-row{max-width:300px;margin-right:11px;padding:6px 5px;visibility:visible;
   transition:max-width .5s cubic-bezier(.3,.7,.2,1),margin .5s,padding .5s,visibility 0s}
-#sw-row>*{flex:none;transform:scale(.2) translateX(-14px);opacity:0;
+#sw-row>*{flex:none;transform:scale(.2) translateX(14px);opacity:0;
   transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s,box-shadow .15s}
 #swatches.open #sw-row>*{transform:none;opacity:1;transition-delay:calc(var(--i)*45ms + 90ms)}
 #swatches.open #sw-row>*:hover{transform:scale(1.15);transition-delay:0s}
@@ -75,7 +75,7 @@ body:not(.ready) #home{opacity:0;pointer-events:none}
 
 @media (max-width:600px){
   #home{width:42px;height:42px;bottom:16px}
-  #swatches{left:8px;bottom:16px;flex-direction:column-reverse;padding:5px}
+  #swatches{right:8px;bottom:16px;flex-direction:column-reverse;padding:5px}
   #swatches.open{padding:12px 5px 5px}
   #sw-toggle{width:26px;height:26px}
   #sw-toggle::before{inset:4px}
