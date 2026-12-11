@@ -16,22 +16,45 @@
 #home:hover{background:#2a323b;transform:translateX(-50%) scale(1.06)}
 #home:active{transform:translateX(-50%) scale(.96)}
 #home svg{width:21px;height:21px}
-#swatches{position:fixed;left:14px;bottom:22px;display:flex;align-items:center;gap:9px;padding:8px 11px;
+/* ---- colour picker: one small spinning button that fans the swatches out ---- */
+#swatches{position:fixed;left:14px;bottom:22px;display:flex;align-items:center;padding:6px;
   background:#15191fe8;border:1px solid #343a42;border-radius:999px;backdrop-filter:blur(6px);
-  transition:opacity .5s .2s}
+  transition:opacity .5s .2s,padding .4s cubic-bezier(.3,.7,.2,1)}
 body:not(.ready) #swatches{opacity:0;pointer-events:none}
-#swatches button{width:22px;height:22px;padding:0;border-radius:50%;cursor:pointer;background:var(--c);
-  border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);transition:transform .15s,box-shadow .15s}
-#swatches button:hover,#swatches .custom:hover{transform:scale(1.15)}
-#swatches .custom{position:relative;display:block;width:22px;height:22px;border-radius:50%;cursor:pointer;
+#swatches.open{padding:6px 12px 6px 6px}
+#sw-toggle{position:relative;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:50%;cursor:pointer;
   background:conic-gradient(#ff3b30,#ffcc00,#34c759,#00c7ff,#5856ff,#ff2d92,#ff3b30);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);transition:transform .15s,box-shadow .15s}
-#swatches .custom.set{background:var(--c)}
-#swatches .custom.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 2px #15191f,0 0 0 3.5px #fff}
-#swatches .custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
-#swatches .custom:focus-within{outline:2px solid #fff;outline-offset:3px}
-#swatches button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 2px #15191f,0 0 0 3.5px #fff}
-#swatches button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  animation:swSpin 7s linear infinite;transition:transform .2s}
+#sw-toggle:hover{transform:scale(1.1)}
+#sw-toggle::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--cur,#4ab0b3);
+  box-shadow:0 0 0 2px #15191f;transition:background .5s}
+#sw-toggle::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none}
+#swatches:not(.seen) #sw-toggle::after{animation:swPing 1.8s ease-out 1.4s 3}
+#swatches.open #sw-toggle{animation-play-state:paused}
+#sw-row{display:flex;align-items:center;gap:9px;overflow:hidden;max-width:0;margin-left:0;padding:6px 0;margin-top:-6px;margin-bottom:-6px;
+  visibility:hidden;transition:max-width .5s cubic-bezier(.3,.7,.2,1),margin .5s,padding .5s,visibility 0s .5s}
+#swatches.open #sw-row{max-width:300px;margin-left:11px;padding:6px 5px;visibility:visible;
+  transition:max-width .5s cubic-bezier(.3,.7,.2,1),margin .5s,padding .5s,visibility 0s}
+#sw-row>*{flex:none;transform:scale(.2) translateX(-14px);opacity:0;
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s,box-shadow .15s}
+#swatches.open #sw-row>*{transform:none;opacity:1;transition-delay:calc(var(--i)*45ms + 90ms)}
+#swatches.open #sw-row>*:hover{transform:scale(1.15);transition-delay:0s}
+#sw-row button{width:22px;height:22px;padding:0;border:0;border-radius:50%;cursor:pointer;background:var(--c);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+#sw-row button[aria-pressed="true"],#sw-row .custom.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 2px #15191f,0 0 0 3.5px #fff}
+#sw-row .custom{position:relative;display:block;width:22px;height:22px;border-radius:50%;cursor:pointer;
+  background:conic-gradient(#ff3b30,#ffcc00,#34c759,#00c7ff,#5856ff,#ff2d92,#ff3b30);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+#sw-row .custom.set{background:var(--c)}
+#sw-row .custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+#sw-row .custom:focus-within{outline:2px solid #fff;outline-offset:3px}
+#sw-row button:focus-visible,#sw-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@keyframes swSpin{to{transform:rotate(360deg)}}
+@keyframes swPing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  #sw-toggle,#swatches:not(.seen) #sw-toggle::after{animation:none}
+  #sw-row>*,#sw-row,#swatches{transition:none!important}
+}
 #viewer canvas{opacity:0;transition:opacity .7s ease}
 body.ready #viewer canvas{opacity:1}
 #loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s;font-family:'Outfit','Segoe UI',Arial,sans-serif;padding:0 16px}
@@ -52,8 +75,16 @@ body:not(.ready) #home{opacity:0;pointer-events:none}
 
 @media (max-width:600px){
   #home{width:42px;height:42px;bottom:16px}
-  #swatches{left:8px;bottom:16px;flex-direction:column;gap:9px;padding:10px 7px;border-radius:999px}
-  #swatches button,#swatches .custom{width:18px;height:18px}
+  #swatches{left:8px;bottom:16px;flex-direction:column-reverse;padding:5px}
+  #swatches.open{padding:12px 5px 5px}
+  #sw-toggle{width:26px;height:26px}
+  #sw-toggle::before{inset:4px}
+  #sw-row{flex-direction:column-reverse;gap:9px;max-width:none;max-height:0;margin:0;padding:0 6px;
+    transition:max-height .5s cubic-bezier(.3,.7,.2,1),margin .5s,padding .5s,visibility 0s .5s}
+  #swatches.open #sw-row{max-width:none;max-height:260px;margin:0 0 11px;padding:6px 6px;
+    transition:max-height .5s cubic-bezier(.3,.7,.2,1),margin .5s,padding .5s,visibility 0s}
+  #sw-row>*{transform:scale(.2) translateY(14px)}
+  #sw-row button,#sw-row .custom{width:18px;height:18px}
   #status{font-size:9.5px;padding:6px 8px;right:8px;top:8px;max-width:44vw}
 }
 </style>
@@ -525,6 +556,7 @@ function initSwatches(){
  const paints=[...paintCache.values()].filter(m=>m.isMeshPhysicalMaterial&&m.clearcoat===1);
  if(!paints.length)return;
  const orig=paints.map(m=>m.color.clone());
+ const REDUCE=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
  const opts=[
    {n:"Original",hex:"#"+orig[0].getHexString(),keep:true},
    {n:"Red",hex:"#5c070b",sw:"#c9353b"},
@@ -536,17 +568,47 @@ function initSwatches(){
  const wrap=document.createElement("div");
  wrap.id="swatches";wrap.setAttribute("role","group");wrap.setAttribute("aria-label","Bike colour");
 
- // custom colour: a rainbow swatch that opens the browser's colour picker (live preview while dragging)
+ // the one visible control: a spinning rainbow ring around the current colour. Tap it to fan the swatches out.
+ const toggle=document.createElement("button");
+ toggle.id="sw-toggle";toggle.type="button";toggle.title="Change bike colour";
+ toggle.setAttribute("aria-label","Change bike colour");toggle.setAttribute("aria-expanded","false");
+ const setCur=c=>toggle.style.setProperty("--cur",c);
+ setCur(opts[0].sw||opts[0].hex);
+ const row=document.createElement("div");row.id="sw-row";
+ wrap.append(toggle,row);
+
+ const setOpen=v=>{wrap.classList.toggle("open",v);toggle.setAttribute("aria-expanded",String(v));if(v)wrap.classList.add("seen")};
+ toggle.addEventListener("click",()=>setOpen(!wrap.classList.contains("open")));
+ document.addEventListener("pointerdown",e=>{if(wrap.classList.contains("open")&&!wrap.contains(e.target))setOpen(false)});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&wrap.classList.contains("open")){setOpen(false);toggle.focus()}});
+
+ // smooth paint blend: ease the material colour from where it is to where it's going
+ let tw=0;
+ const tweenTo=targets=>{
+   cancelAnimationFrame(tw);
+   if(REDUCE){paints.forEach((m,i)=>m.color.copy(targets[i]));invalidate();return}
+   const from=paints.map(m=>m.color.clone()),t0=performance.now(),ms=550;
+   const step=now=>{
+     const k=Math.min(1,(now-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+     paints.forEach((m,i)=>m.color.copy(from[i]).lerp(targets[i],e));
+     invalidate();
+     if(k<1)tw=requestAnimationFrame(step);
+   };
+   tw=requestAnimationFrame(step);
+ };
+
+ // custom colour: rainbow swatch that opens the browser's colour picker (live preview while dragging)
  const lab=document.createElement("label");
  lab.className="custom";lab.title="Custom colour";
  const inp=document.createElement("input");
  inp.type="color";inp.value="#2e9e5b";inp.setAttribute("aria-label","Pick a custom colour");
  lab.appendChild(inp);
- const clearSel=()=>{wrap.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));lab.classList.remove("on")};
+ const clearSel=()=>{row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));lab.classList.remove("on")};
  const applyCustom=()=>{
+   cancelAnimationFrame(tw);
    const p=paintFor(inp.value);
    paints.forEach(m=>m.color.setRGB(p[0],p[1],p[2]));
-   clearSel();lab.classList.add("on","set");lab.style.setProperty("--c",inp.value);
+   clearSel();lab.classList.add("on","set");lab.style.setProperty("--c",inp.value);setCur(inp.value);
    invalidate();
  };
  inp.addEventListener("input",applyCustom);
@@ -556,16 +618,16 @@ function initSwatches(){
  opts.forEach((o,i)=>{
    const b=document.createElement("button");
    b.type="button";b.title=o.n;b.setAttribute("aria-label",o.n+" colour");
-   b.style.setProperty("--c",o.sw||o.hex);
+   b.style.setProperty("--c",o.sw||o.hex);b.style.setProperty("--i",i);
    b.setAttribute("aria-pressed",i===0?"true":"false");
    b.addEventListener("click",()=>{
-     paints.forEach((m,j)=>{if(o.keep)m.color.copy(orig[j]);else m.color.set(o.hex)});
-     clearSel();b.setAttribute("aria-pressed","true");
-     invalidate();
+     tweenTo(paints.map((m,j)=>o.keep?orig[j].clone():new THREE.Color(o.hex)));
+     clearSel();b.setAttribute("aria-pressed","true");setCur(o.sw||o.hex);
    });
-   wrap.appendChild(b);
+   row.appendChild(b);
  });
- wrap.appendChild(lab);
+ lab.style.setProperty("--i",opts.length);
+ row.appendChild(lab);
  document.body.appendChild(wrap);
 }
 
