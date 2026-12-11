@@ -351,18 +351,6 @@
       border-radius: 6px;
     }
 
-    /* ===== SCROLL PROGRESS BAR ===== */
-    #scrollProgress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--teal), var(--gold));
-      z-index: 200;
-      transition: width 0.1s linear;
-      box-shadow: 0 0 8px rgba(95,143,217,0.6);
-    }
-
     /* ===== BACK TO TOP BUTTON ===== */
     #backToTop {
       position: fixed;
@@ -374,7 +362,8 @@
       height: 46px;
       border-radius: 50%;
       background: var(--surface);
-      border: 1px solid var(--border2);
+      border: 0;
+      padding: 0;
       color: var(--teal);
       font-size: 1.1rem;
       display: flex;
@@ -396,9 +385,17 @@
     #backToTop:hover {
       background: var(--teal);
       color: var(--bg3);
-      border-color: var(--teal);
       transform: translateY(-3px);
     }
+    /* scroll-progress ring drawn around the button (replaces the old bar at the top of the page) */
+    #backToTop .btt-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; overflow: visible; }
+    #backToTop .btt-ring circle { fill: none; stroke-width: 2.5; }
+    #backToTop .btt-track { stroke: var(--border2); transition: stroke .3s ease; }
+    #backToTop .btt-bar { stroke: url(#bttGrad); stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100;
+      filter: drop-shadow(0 0 3px rgba(95,143,217,.55)); }
+    #backToTop:hover .btt-track { stroke: rgba(0,0,0,.18); }
+    #backToTop:hover .btt-bar { stroke: var(--bg3); filter: none; }
+    #backToTop .btt-arrow { position: relative; line-height: 1; }
 
     /* ===== STAR FILL ANIMATION ===== */
     .testimonial-stars {
@@ -2688,7 +2685,6 @@
   
 /* ===== v2: SMOOTH + INTERACTIVE ===== */
 html{scroll-padding-top:var(--nav-h,68px)}
-#scrollProgress{transition:none}
 nav{transition:box-shadow .3s ease,background .3s ease}
 .rv{opacity:0}
 .rv.in{opacity:1;animation:rvIn .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
@@ -2820,11 +2816,9 @@ img.cf-badge.own{display:block;object-fit:contain;background:none;border-radius:
 <body>
 
 
-<!-- ===== SCROLL PROGRESS BAR ===== -->
-<div id="scrollProgress"></div>
 
 <!-- ===== BACK TO TOP ===== -->
-<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" title="Back to top">↑</button>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" title="Back to top"><svg class="btt-ring" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="bttGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--teal)"/></linearGradient></defs><circle class="btt-track" cx="23" cy="23" r="21"/><circle class="btt-bar" cx="23" cy="23" r="21" pathLength="100"/></svg><span class="btt-arrow">↑</span></button>
 
 <!-- ===== STICKY HIRE ME ===== -->
 <a href="mailto:gkundu41@gmail.com" class="sticky-cta" id="stickyCta">
@@ -4168,13 +4162,13 @@ img.cf-badge.own{display:block;object-fit:contain;background:none;border-radius:
     });
   }
 
-  // ===== SCROLL PROGRESS BAR =====
+  // ===== SCROLL PROGRESS RING (on the back-to-top button) =====
   function updateScrollProgress() {
-    const bar = document.getElementById('scrollProgress');
-    if (!bar) return;
+    const ring = document.querySelector('#backToTop .btt-bar');
+    if (!ring) return;
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-    bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    ring.style.strokeDashoffset = 100 - Math.min(100, Math.max(0, pct));
   }
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
   window.addEventListener('resize', updateScrollProgress);
