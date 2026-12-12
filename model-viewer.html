@@ -563,7 +563,7 @@ function initSwatches(){
    {n:"Orange",hex:"#a83204",sw:"#ee6b36"},
    {n:"Blue",hex:"#0a2478",sw:"#3552d6"},
    {n:"Black",hex:"#030304",sw:"#2b2c30"},
-   {n:"White",hex:"#e9ecef"}
+   {n:"White",hex:"#bcc0c6",sw:"#f1f3f5"}
  ];
  const wrap=document.createElement("div");
  wrap.id="swatches";wrap.setAttribute("role","group");wrap.setAttribute("aria-label","Bike colour");
@@ -629,6 +629,16 @@ function initSwatches(){
  lab.style.setProperty("--i",opts.length);
  row.appendChild(lab);
  document.body.appendChild(wrap);
+
+ // starting colour: white (the teal "Original" swatch is still there to go back to).
+ // Applied before the model is revealed, so there is no teal flash.
+ const def=opts.findIndex(o=>o.n==="White");
+ if(def>-1){
+   paints.forEach(m=>m.color.set(opts[def].hex));
+   row.querySelectorAll("button").forEach((x,i)=>x.setAttribute("aria-pressed",i===def?"true":"false"));
+   setCur(opts[def].sw||opts[def].hex);
+   invalidate();
+ }
 }
 
 // ===== Realism: real-time soft shadows on the floor + texture quality =====
