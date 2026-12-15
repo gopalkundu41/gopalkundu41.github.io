@@ -15,7 +15,11 @@
 </script>
   <title>Gopal Kundu — Sr. Mechanical Design Engineer | SolidWorks Expert | CSWP</title>
   <meta name="description" content="Senior Mechanical Design Engineer with 8+ years of experience. SOLIDWORKS Certified Professional (CSWP). 150+ CAD projects delivered for clients in 20+ countries. Specializing in bicycle CAD, sheet metal, and mechanical design." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2304060b'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='58' font-weight='800' fill='%235f8fd9' text-anchor='middle'%3EGK%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Gopal Kundu — Sr. Mechanical Design Engineer | SolidWorks Expert | CSWP" />
   <meta property="og:description" content="Senior Mechanical Design Engineer with 8+ years of experience. SOLIDWORKS Certified Professional (CSWP). 150+ CAD projects delivered for clients in 20+ countries. Specializing in bicycle CAD, sheet metal, and mechanical design." />
@@ -1629,6 +1633,38 @@
     }
     .badge:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-dim); }
 
+
+    /* ===== SKILLS: tool logo tiles (replace the progress bars) ===== */
+    .tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    .tool-tile.span { grid-column: 1 / -1; }                            /* wide logos (3DEXPERIENCE, VBA) take a full row */
+    .tool-tile {
+      --tc: var(--teal);
+      position: relative; display: flex; flex-direction: column; align-items: stretch; text-align: center; gap: 0.6rem;
+      padding: 0.6rem 0.6rem 0.85rem; border-radius: var(--r); background: var(--surface2, var(--bg2)); border: 1px solid var(--border);
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .25s ease, box-shadow .25s ease;
+    }
+    .fade-in.visible .tool-tile { animation: toolIn .6s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 75ms + 120ms); }
+    @keyframes toolIn { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+    .tool-tile::before {                      /* soft brand-coloured glow that fades in on hover */
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+      background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--tc) 22%, transparent), transparent 70%);
+      transition: opacity .3s ease;
+    }
+    .tool-tile:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--tc) 55%, var(--border2)); box-shadow: 0 14px 30px rgba(0,0,0,.28); }
+    .tool-tile:hover::before { opacity: 1; }
+    .tool-plate {                             /* white plate so every brand's colours read correctly on dark and light themes */
+      position: relative; height: 96px; border-radius: 11px; background: #fff; display: flex; align-items: center; justify-content: center;
+      padding: 10px 12px; box-sizing: border-box; box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 4px 14px rgba(0,0,0,.18);
+      transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+    }
+    .tool-tile:hover .tool-plate { transform: scale(1.045); }
+    .tool-plate img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .tool-plate img.mark { height: 100%; }
+    .tool-name { position: relative; font-size: 0.82rem; font-weight: 600; color: var(--text); line-height: 1.25; }
+    .tool-meta { position: relative; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.05em; color: var(--text3); margin-top: -0.35rem; }
+    @media (max-width: 600px) { .tools-grid { gap: 0.65rem; } .tool-plate { height: 76px; padding: 8px 10px; } }
+    @media (prefers-reduced-motion: reduce) { .fade-in.visible .tool-tile { animation: none; } .tool-tile, .tool-plate { transition: none; } }
+
     /* ===== CERTS ===== */
     .certs-grid {
       display: grid;
@@ -2973,41 +3009,45 @@ img.cf-badge.own{display:block;object-fit:contain;background:none;border-radius:
 
       <div class="skills-card fade-in">
         <div class="skills-card-title">CAD Tools</div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span class="skill-bar-name">SolidWorks</span><span class="skill-bar-pct">98%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="98"></div></div>
+        <div class="tools-grid" role="list">
+        <div class="tool-tile" role="listitem" style="--i:0;--tc:#E2231A" title="SolidWorks — 98%">
+          <div class="tool-plate"><img class="wide" src="images/tools/solidworks.webp" alt="SolidWorks logo" width="440" height="104" loading="lazy" decoding="async"></div>
+          <div class="tool-name">SolidWorks</div><div class="tool-meta">98%</div>
         </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span class="skill-bar-name">CATIA V6</span><span class="skill-bar-pct">92%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+        <div class="tool-tile" role="listitem" style="--i:1;--tc:#005386" title="CATIA V6 — 92%">
+          <div class="tool-plate"><img class="wide" src="images/tools/catia.webp" alt="CATIA logo" width="440" height="115" loading="lazy" decoding="async"></div>
+          <div class="tool-name">CATIA V6</div><div class="tool-meta">92%</div>
         </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span class="skill-bar-name">3DExperience</span><span class="skill-bar-pct">90%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+        <div class="tool-tile span" role="listitem" style="--i:2;--tc:#005386" title="3DEXPERIENCE — 90%">
+          <div class="tool-plate"><img class="wide" src="images/tools/3dexperience.webp" alt="3DEXPERIENCE logo" width="440" height="140" loading="lazy" decoding="async"></div>
+          <div class="tool-name">3DEXPERIENCE</div><div class="tool-meta">90%</div>
         </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span class="skill-bar-name">AutoCAD</span><span class="skill-bar-pct">88%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+        <div class="tool-tile" role="listitem" style="--i:3;--tc:#D3202A" title="AutoCAD — 88%">
+          <div class="tool-plate"><img class="mark" src="images/tools/autocad.webp" alt="AutoCAD logo" width="258" height="280" loading="lazy" decoding="async"></div>
+          <div class="tool-name">AutoCAD</div><div class="tool-meta">88%</div>
         </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span class="skill-bar-name">Fusion 360</span><span class="skill-bar-pct">82%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+        <div class="tool-tile" role="listitem" style="--i:4;--tc:#E07B1F" title="Fusion 360 — 82%">
+          <div class="tool-plate"><img class="mark" src="images/tools/fusion360.webp" alt="Autodesk Fusion 360 logo" width="177" height="280" loading="lazy" decoding="async"></div>
+          <div class="tool-name">Fusion 360</div><div class="tool-meta">82%</div>
+        </div>
         </div>
       </div>
 
       <div class="skills-card fade-in fade-in-delay-1">
-        <div class="skills-card-title">PLM & Data</div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span class="skill-bar-name">PLM Software</span><span class="skill-bar-pct">87%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="87"></div></div>
+        <div class="skills-card-title">PLM &amp; Data</div>
+        <div class="tools-grid" role="list">
+        <div class="tool-tile" role="listitem" style="--i:0;--tc:#2477B5" title="PLM Software — 87%">
+          <div class="tool-plate"><img class="mark" src="images/tools/plm.webp" alt="PLM Software logo" width="280" height="280" loading="lazy" decoding="async"></div>
+          <div class="tool-name">PLM Software</div><div class="tool-meta">87%</div>
         </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span class="skill-bar-name">Teamcenter</span><span class="skill-bar-pct">85%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+        <div class="tool-tile" role="listitem" style="--i:1;--tc:#009999" title="Teamcenter — 85%">
+          <div class="tool-plate"><img class="wide" src="images/tools/teamcenter.webp" alt="Siemens Teamcenter logo" width="440" height="149" loading="lazy" decoding="async"></div>
+          <div class="tool-name">Teamcenter</div><div class="tool-meta">85%</div>
         </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-header"><span class="skill-bar-name">Design Automation (VBA/Macros)</span><span class="skill-bar-pct">80%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+        <div class="tool-tile span" role="listitem" style="--i:2;--tc:#7B3F98" title="Design Automation (VBA/Macros) — 80%">
+          <div class="tool-plate"><img class="wide" src="images/tools/vba.webp" alt="Microsoft Visual Basic for Applications logo" width="440" height="118" loading="lazy" decoding="async"></div>
+          <div class="tool-name">VBA / Macros</div><div class="tool-meta">80%</div>
+        </div>
         </div>
       </div>
 
@@ -3082,7 +3122,7 @@ img.cf-badge.own{display:block;object-fit:contain;background:none;border-radius:
            style="display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:0.85rem 1.1rem;text-decoration:none;transition:var(--transition);"
            onmouseover="this.style.borderColor='#f47f24';this.style.transform='translateX(4px)'"
            onmouseout="this.style.borderColor='var(--border)';this.style.transform='translateX(0)'">
-          <div style="width:36px;height:36px;background:#f47f2422;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;">🏅</div>
+          <img src="images/tools/credly.webp" alt="Credly logo" width="36" height="36" loading="lazy" decoding="async" style="width:36px;height:36px;border-radius:8px;flex-shrink:0;display:block;">
           <div style="flex:1;">
             <div style="font-size:0.88rem;font-weight:600;color:var(--text);">Credly</div>
             <div style="font-family:var(--font-mono);font-size:0.67rem;color:var(--text3);margin-top:1px;">Verified SolidWorks Badges</div>
