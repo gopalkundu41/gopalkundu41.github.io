@@ -1,0 +1,613 @@
+[
+ {
+  "kind": "project",
+  "title": "EBIKE Model",
+  "sub": "",
+  "cat": "Bicycle & Frames",
+  "client": "USA",
+  "year": "",
+  "desc": "EBIKE Model",
+  "result": "",
+  "tags": [],
+  "video": "https://www.youtube.com/watch?v=NHTZkuLd1jo&list=PLmuvsiRvlYsHKk-gxltS24V3BG-MO3-G7",
+  "model": "",
+  "explore": "",
+  "link": "",
+  "linkLabel": "",
+  "badge": "",
+  "images": [
+   "assets/images/projects/ebike-model-01.jpg",
+   "assets/images/projects/ebike-model-02.jpg",
+   "assets/images/projects/ebike-model-03.jpg",
+   "assets/images/projects/ebike-model-05.jpg",
+   "assets/images/projects/ebike-model-06.jpg",
+   "assets/images/projects/ebike-model-07.jpg",
+   "assets/images/projects/ebike-model-08.jpg",
+   "assets/images/projects/ebike-model-09.jpg",
+   "assets/images/projects/ebike-model-10.jpg",
+   "assets/images/projects/ebike-model-11.jpg",
+   "assets/images/projects/ebike-model-12.jpg",
+   "assets/images/projects/ebike-model-13.jpg",
+   "assets/images/projects/ebike-model-14.jpg",
+   "assets/images/projects/ebike-model-15.jpg",
+   "assets/images/projects/ebike-model-16.jpg",
+   "assets/images/projects/ebike-model-17.jpg",
+   "assets/images/projects/ebike-model-18.jpg",
+   "assets/images/projects/ebike-model-19.jpg",
+   "assets/images/projects/ebike-model-21.jpg"
+  ],
+  "caseStudy": [
+   {
+    "label": "Problem",
+    "html": "EBIKE Model"
+   }
+  ],
+  "featured": false,
+  "hidden": false,
+  "id": "pmxbbcwlm"
+ },
+ {
+  "title": "1/24 Scale 3D Model of the Aston Martin DB5 Goldfinger Edition",
+  "sub": "Full Assembly",
+  "cat": "3D print",
+  "client": "",
+  "year": "",
+  "desc": "https://lnkd.in/gH4hQHax",
+  "result": "",
+  "tags": [],
+  "video": "",
+  "model": "",
+  "explore": "",
+  "link": "",
+  "linkLabel": "",
+  "badge": "",
+  "images": [
+   "assets/images/projects/1-24-scale-3d-model-of-the-aston-marti-01.jpg",
+   "assets/images/projects/1-24-scale-3d-model-of-the-aston-marti-02.jpg",
+   "assets/images/projects/1-24-scale-3d-model-of-the-aston-marti-03.jpg",
+   "assets/images/projects/1-24-scale-3d-model-of-the-aston-marti-04.jpg",
+   "assets/images/projects/1-24-scale-3d-model-of-the-aston-marti-05.jpg",
+   "assets/images/projects/1-24-scale-3d-model-of-the-aston-marti-06.jpg",
+   "assets/images/projects/1-24-scale-3d-model-of-the-aston-marti-07.jpg",
+   "assets/images/projects/1-24-scale-3d-model-of-the-aston-marti-08.jpg",
+   "assets/images/projects/1-24-scale-3d-model-of-the-aston-marti-09.jpg"
+  ],
+  "caseStudy": [],
+  "featured": false,
+  "hidden": false,
+  "id": "pmuzi00ww",
+  "kind": "project"
+ },
+ {
+  "id": "seed-1",
+  "title": "Complete Bicycle 3D Model in SolidWorks",
+  "cat": "Bicycle & Frames",
+  "client": "Global clients",
+  "sub": "Full Assembly · Bicycle Design",
+  "desc": "Full bike assembly from frame to finishing — frame, fork, drivetrain, wheels, and all hardware. Delivered with individual part files, BOM, and full 2D manufacturing documentation.",
+  "result": "Factory-ready files; client returned for 3 further iterations",
+  "tags": [
+   "SolidWorks",
+   "Full Assembly",
+   "2D Drawings",
+   "BOM"
+  ],
+  "images": [
+   "assets/images/projects/complete-bicycle-3d-model-in-solidwork-01.jpg",
+   "assets/images/projects/complete-bicycle-3d-model-in-solidwork-02.jpg",
+   "assets/images/projects/complete-bicycle-3d-model-in-solidwork-03.jpg",
+   "assets/images/projects/complete-bicycle-3d-model-in-solidwork-04.jpg",
+   "assets/images/projects/complete-bicycle-3d-model-in-solidwork-05.jpg",
+   "assets/images/projects/complete-bicycle-3d-model-in-solidwork-06.jpg",
+   "assets/images/projects/complete-bicycle-3d-model-in-solidwork-07.jpg",
+   "assets/images/projects/complete-bicycle-3d-model-in-solidwork-08.jpg",
+   "assets/images/projects/complete-bicycle-3d-model-in-solidwork-09.jpg",
+   "assets/images/projects/complete-bicycle-3d-model-in-solidwork-10.jpg",
+   "assets/images/projects/complete-bicycle-3d-model-in-solidwork-11.jpg"
+  ],
+  "badge": "Featured",
+  "bg": "",
+  "icon": "",
+  "model": "",
+  "explore": "model-viewer.html",
+  "caseStudy": [
+   {
+    "label": "Problem",
+    "html": "Client needed a complete, accurate bicycle frame model to pitch to manufacturers — existing sketches were inconsistent and not production-ready."
+   },
+   {
+    "label": "Solution",
+    "html": "Delivered a fully parametric SolidWorks assembly with 2D manufacturing drawings, GD&amp;amp;amp;T, and BOM documentation."
+   },
+   {
+    "label": "Result",
+    "html": "&amp;lt;strong&amp;gt;Factory accepted files directly.&amp;lt;/strong&amp;gt; Client returned for 3 further iterations. Rated ★★★★★"
+   }
+  ],
+  "featured": true,
+  "hidden": false,
+  "year": "",
+  "video": "",
+  "link": "",
+  "linkLabel": "",
+  "kind": "project"
+ },
+ {
+  "title": "1:24 Bugatti Veyron  Scale model for 3D print",
+  "sub": "Full Assembly",
+  "cat": "3D print",
+  "client": "Bangladesh",
+  "year": "2026",
+  "desc": "1:24 Bugatti Veyron  Scale model for 3D print",
+  "result": "",
+  "tags": [],
+  "video": "",
+  "model": "",
+  "explore": "",
+  "link": "",
+  "linkLabel": "",
+  "badge": "",
+  "images": [
+   "assets/images/projects/1-24-bugatti-veyron-scale-model-for-3d-01.jpg",
+   "assets/images/projects/1-24-bugatti-veyron-scale-model-for-3d-02.jpg",
+   "assets/images/projects/1-24-bugatti-veyron-scale-model-for-3d-03.jpg"
+  ],
+  "caseStudy": [],
+  "featured": false,
+  "hidden": false,
+  "id": "pmuzdyp5j",
+  "kind": "project"
+ },
+ {
+  "id": "seed-2",
+  "title": "3D Bicycle Part Design in SolidWorks",
+  "cat": "Bicycle & Frames",
+  "client": "Bike component supplier",
+  "sub": "3D Modelling · Component Design",
+  "desc": "Precision 3D part modelling for bicycle components — stems, forks, handlebars, derailleurs, hubs. Every part modelled to exact client specs with full parametric design for manufacturing handoff.",
+  "result": "15 parts delivered in 5 days — zero revisions required",
+  "tags": [
+   "SolidWorks",
+   "3D Parts",
+   "Parametric",
+   "Bicycle Components"
+  ],
+  "images": [
+   "assets/images/projects/3d-bicycle-part-design-in-solidworks-01.jpg",
+   "assets/images/projects/3d-bicycle-part-design-in-solidworks-02.jpg",
+   "assets/images/projects/3d-bicycle-part-design-in-solidworks-03.jpg",
+   "assets/images/projects/3d-bicycle-part-design-in-solidworks-04.jpg",
+   "assets/images/projects/3d-bicycle-part-design-in-solidworks-05.jpg"
+  ],
+  "badge": "Popular",
+  "bg": "linear-gradient(135deg,#0f1520,#1a2035)",
+  "icon": "⚙️",
+  "model": "assets/models/project-2.glb",
+  "explore": "",
+  "caseStudy": [
+   {
+    "label": "Problem",
+    "html": "Bike component supplier needed individual part files for a complete component catalogue — modelled to exact dimensional specs."
+   },
+   {
+    "label": "Solution",
+    "html": "Precision 3D part modelling for stems, forks, handlebars, derailleurs, and hubs — all parametric for easy customisation."
+   },
+   {
+    "label": "Result",
+    "html": "&amp;lt;strong&amp;gt;15 part files delivered in 5 days.&amp;lt;/strong&amp;gt; All accepted without revision. ★★★★★"
+   }
+  ],
+  "featured": true,
+  "hidden": false,
+  "year": "",
+  "video": "",
+  "link": "",
+  "linkLabel": "",
+  "kind": "project"
+ },
+ {
+  "id": "seed-4",
+  "title": "CAR BODY MODELING For 3D PRINT",
+  "cat": "3D print",
+  "client": "Sweden",
+  "sub": "Client Project · Sweden",
+  "desc": "Ongoing collaboration with a Swedish bicycle brand delivering iterative frame geometry updates — tube profiles, wall modifications, and re-drafted 2D manufacturing sheets across 6 project milestones.",
+  "result": "6 iterations delivered on schedule; partnership ongoing",
+  "tags": [
+   "SolidWorks",
+   "Frame Geometry",
+   "Iterative Design",
+   "2D Drawings"
+  ],
+  "images": [
+   "assets/images/projects/car-body-modeling-for-3d-print-01.jpg",
+   "assets/images/projects/car-body-modeling-for-3d-print-02.jpg",
+   "assets/images/projects/car-body-modeling-for-3d-print-03.jpg",
+   "assets/images/projects/car-body-modeling-for-3d-print-04.jpg",
+   "assets/images/projects/car-body-modeling-for-3d-print-05.jpg",
+   "assets/images/projects/car-body-modeling-for-3d-print-06.jpg",
+   "assets/images/projects/car-body-modeling-for-3d-print-07.jpg",
+   "assets/images/projects/car-body-modeling-for-3d-print-08.jpg",
+   "assets/images/projects/car-body-modeling-for-3d-print-09.jpg",
+   "assets/images/projects/car-body-modeling-for-3d-print-10.jpg"
+  ],
+  "badge": "Repeat Client",
+  "bg": "linear-gradient(135deg,#1a1510,#2a2015)",
+  "icon": "🏁",
+  "model": "assets/models/project-4.glb",
+  "explore": "",
+  "caseStudy": [
+   {
+    "label": "Problem",
+    "html": "Swedish client needed iterative frame geometry updates across multiple milestones — previous designer produced files that required constant re-work."
+   },
+   {
+    "label": "Solution",
+    "html": "Delivered fully parametric frames so geometry changes only required parameter inputs — no full remodel needed per iteration."
+   },
+   {
+    "label": "Result",
+    "html": "&amp;amp;lt;strong&amp;amp;gt;6 design iterations delivered on schedule.&amp;amp;lt;/strong&amp;amp;gt; Client partnership ongoing. ★★★★★"
+   }
+  ],
+  "featured": false,
+  "hidden": false,
+  "year": "",
+  "video": "",
+  "link": "",
+  "linkLabel": "",
+  "kind": "project"
+ },
+ {
+  "id": "seed-3",
+  "title": "Full BMX Bike 3D Model in SolidWorks",
+  "cat": "Bicycle & Frames",
+  "client": "Canada",
+  "sub": "Full Assembly · BMX Design",
+  "desc": "Complete BMX bike assembly including frame, fork, wheels, drivetrain, and finishing components. Clients receive BOM-ready SolidWorks assembly + individual part files + photorealistic renders.",
+  "result": "Renders used directly in client's crowdfunding pitch",
+  "tags": [
+   "SolidWorks",
+   "BMX",
+   "Rendering",
+   "BOM"
+  ],
+  "images": [
+   "assets/images/projects/full-bmx-bike-3d-model-in-solidworks-01.jpg",
+   "assets/images/projects/full-bmx-bike-3d-model-in-solidworks-02.jpg",
+   "assets/images/projects/full-bmx-bike-3d-model-in-solidworks-03.jpg",
+   "assets/images/projects/full-bmx-bike-3d-model-in-solidworks-04.jpg"
+  ],
+  "badge": "",
+  "bg": "",
+  "icon": "",
+  "model": "assets/models/project-3.glb",
+  "explore": "",
+  "caseStudy": [
+   {
+    "label": "Problem",
+    "html": "BMX brand needed a fully detailed 3D model for product visualisation, factory communication, and investor presentations."
+   },
+   {
+    "label": "Solution",
+    "html": "Complete BMX assembly — frame, fork, wheels, drivetrain — with photorealistic renders and full BOM-ready structure."
+   },
+   {
+    "label": "Result",
+    "html": "&amp;lt;strong&amp;gt;Renders used in crowdfunding pitch.&amp;lt;/strong&amp;gt; Client became a repeat customer. ★★★★★"
+   }
+  ],
+  "featured": true,
+  "hidden": false,
+  "year": "",
+  "video": "",
+  "link": "",
+  "linkLabel": "",
+  "kind": "project"
+ },
+ {
+  "id": "seed-5",
+  "title": "1:35 Scale Pacific p16 Model for 3D printing",
+  "cat": "3D print",
+  "client": "Slovakia",
+  "sub": "Client Project · Slovakia",
+  "desc": "1:35 Scale Pacific p16 Model for 3D printing",
+  "result": "Delivered 2 days early; factory submitted files directly",
+  "tags": [
+   "SolidWorks",
+   "Production Ready",
+   "GD&T",
+   "Fast Delivery"
+  ],
+  "images": [
+   "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-01.jpg",
+   "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-02.jpg",
+   "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-03.jpg",
+   "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-04.jpg",
+   "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-05.jpg",
+   "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-06.jpg",
+   "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-07.jpg",
+   "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-08.jpg",
+   "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-09.jpg",
+   "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-10.jpg"
+  ],
+  "badge": "",
+  "bg": "linear-gradient(135deg,#100a1a,#1e1530)",
+  "icon": "🔩",
+  "model": "assets/models/project-5.glb",
+  "explore": "",
+  "caseStudy": [
+   {
+    "label": "Problem",
+    "html": "Slovakia-based manufacturer needed a custom frame built to exact specs in 3 weeks for a trade show deadline."
+   },
+   {
+    "label": "Solution",
+    "html": "Full parametric SolidWorks model + complete 2D drawings + manufacturing documentation packaged for direct factory submission."
+   },
+   {
+    "label": "Result",
+    "html": "&amp;amp;lt;strong&amp;amp;gt;Delivered 2 days early.&amp;amp;lt;/strong&amp;amp;gt; Files submitted to factory without modification. ★★★★★"
+   }
+  ],
+  "featured": false,
+  "hidden": false,
+  "year": "",
+  "video": "",
+  "link": "",
+  "linkLabel": "",
+  "kind": "project"
+ },
+ {
+  "id": "seed-6",
+  "title": "SolidWorks CAD Consulting & Design Support",
+  "cat": "Consulting",
+  "client": "Retainer clients",
+  "sub": "Consultation & Retainer",
+  "desc": "On-demand CAD engineering support — SolidWorks modelling, design troubleshooting, assembly review, and technical direction for clients developing their own projects. One-off or ongoing retainer.",
+  "result": "3 clients on ongoing retainer; avg. 6+ month engagements",
+  "tags": [
+   "SolidWorks",
+   "Consulting",
+   "Retainer",
+   "Hourly"
+  ],
+  "images": [
+   "assets/images/projects/solidworks-cad-consulting-design-suppo-01.jpg",
+   "assets/images/projects/solidworks-cad-consulting-design-suppo-02.jpg",
+   "assets/images/projects/solidworks-cad-consulting-design-suppo-03.jpg",
+   "assets/images/projects/solidworks-cad-consulting-design-suppo-04.jpg",
+   "assets/images/projects/solidworks-cad-consulting-design-suppo-05.jpg"
+  ],
+  "badge": "",
+  "bg": "linear-gradient(135deg,#071428,#0d1c36)",
+  "icon": "📐",
+  "model": "assets/models/project-6.glb",
+  "explore": "",
+  "caseStudy": [
+   {
+    "label": "Problem",
+    "html": "Startup needed flexible CAD engineering support without committing to a full-time hire — complex SolidWorks work on-demand."
+   },
+   {
+    "label": "Solution",
+    "html": "Hourly retainer for SolidWorks modelling, design troubleshooting, assembly review, and technical direction."
+   },
+   {
+    "label": "Result",
+    "html": "&amp;amp;lt;strong&amp;amp;gt;3 clients on ongoing retainer.&amp;amp;lt;/strong&amp;amp;gt; Average engagement: 6+ months. ★★★★★"
+   }
+  ],
+  "featured": false,
+  "hidden": false,
+  "year": "",
+  "video": "",
+  "link": "",
+  "linkLabel": "",
+  "kind": "project"
+ },
+ {
+  "id": "cert-1",
+  "kind": "certificate",
+  "title": "SOLIDWORKS Certified Professional (CSWP)",
+  "cat": "Professional",
+  "client": "Dassault Systèmes",
+  "year": "2022",
+  "sub": "Dassault Systèmes · 2022",
+  "desc": "SOLIDWORKS Certified Professional (CSWP) — verified credential issued by Dassault Systèmes in 2022.",
+  "result": "",
+  "tags": [
+   "SOLIDWORKS",
+   "Verified",
+   "Dassault Systèmes"
+  ],
+  "images": [
+   "assets/images/certificates/cert-1.webp"
+  ],
+  "badge": "✓ Verified",
+  "bg": "",
+  "icon": "🎓",
+  "model": "",
+  "explore": "",
+  "video": "",
+  "link": "",
+  "caseStudy": [],
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": "cert-2",
+  "kind": "certificate",
+  "title": "3DEXPERIENCE SOLIDWORKS Associate",
+  "cat": "Associate",
+  "client": "Dassault Systèmes",
+  "year": "2022",
+  "sub": "Dassault Systèmes · 2022",
+  "desc": "3DEXPERIENCE SOLIDWORKS Associate — verified credential issued by Dassault Systèmes in 2022.",
+  "result": "",
+  "tags": [
+   "3DEXPERIENCE",
+   "Verified",
+   "Dassault Systèmes"
+  ],
+  "images": [
+   "assets/images/certificates/cert-2.webp"
+  ],
+  "badge": "✓ Verified",
+  "bg": "",
+  "icon": "🎓",
+  "model": "",
+  "explore": "",
+  "video": "",
+  "link": "",
+  "caseStudy": [],
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": "cert-3",
+  "kind": "certificate",
+  "title": "SOLIDWORKS Design Associate (CSWA)",
+  "cat": "Associate",
+  "client": "Dassault Systèmes",
+  "year": "2022",
+  "sub": "Dassault Systèmes · 2022",
+  "desc": "SOLIDWORKS Design Associate (CSWA) — verified credential issued by Dassault Systèmes in 2022.",
+  "result": "",
+  "tags": [
+   "SOLIDWORKS",
+   "Verified",
+   "Dassault Systèmes"
+  ],
+  "images": [
+   "assets/images/certificates/cert-3.webp"
+  ],
+  "badge": "✓ Verified",
+  "bg": "",
+  "icon": "🎓",
+  "model": "",
+  "explore": "",
+  "video": "",
+  "link": "",
+  "caseStudy": [],
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": "cert-4",
+  "kind": "certificate",
+  "title": "SOLIDWORKS Sheet Metal Professional",
+  "cat": "Professional",
+  "client": "Dassault Systèmes",
+  "year": "2022",
+  "sub": "Dassault Systèmes · 2022",
+  "desc": "SOLIDWORKS Sheet Metal Professional — verified credential issued by Dassault Systèmes in 2022.",
+  "result": "",
+  "tags": [
+   "SOLIDWORKS",
+   "Verified",
+   "Dassault Systèmes"
+  ],
+  "images": [
+   "assets/images/certificates/cert-4.webp"
+  ],
+  "badge": "✓ Verified",
+  "bg": "",
+  "icon": "🎓",
+  "model": "",
+  "explore": "",
+  "video": "",
+  "link": "",
+  "caseStudy": [],
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": "cert-5",
+  "kind": "certificate",
+  "title": "SOLIDWORKS Weldments Professional",
+  "cat": "Professional",
+  "client": "Dassault Systèmes",
+  "year": "2025",
+  "sub": "Dassault Systèmes · 2025",
+  "desc": "SOLIDWORKS Weldments Professional — verified credential issued by Dassault Systèmes in 2025.",
+  "result": "",
+  "tags": [
+   "SOLIDWORKS",
+   "Verified",
+   "Dassault Systèmes"
+  ],
+  "images": [
+   "assets/images/certificates/cert-5.webp"
+  ],
+  "badge": "✓ Verified",
+  "bg": "",
+  "icon": "🎓",
+  "model": "",
+  "explore": "",
+  "video": "",
+  "link": "",
+  "caseStudy": [],
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": "cert-6",
+  "kind": "certificate",
+  "title": "SOLIDWORKS Surfacing Professional",
+  "cat": "Professional",
+  "client": "Dassault Systèmes",
+  "year": "2022",
+  "sub": "Dassault Systèmes · 2022",
+  "desc": "SOLIDWORKS Surfacing Professional — verified credential issued by Dassault Systèmes in 2022.",
+  "result": "",
+  "tags": [
+   "SOLIDWORKS",
+   "Verified",
+   "Dassault Systèmes"
+  ],
+  "images": [
+   "assets/images/certificates/cert-6.webp"
+  ],
+  "badge": "✓ Verified",
+  "bg": "",
+  "icon": "🎓",
+  "model": "",
+  "explore": "",
+  "video": "",
+  "link": "",
+  "caseStudy": [],
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": "cert-7",
+  "kind": "certificate",
+  "title": "SOLIDWORKS Drawing Tools Professional",
+  "cat": "Professional",
+  "client": "Dassault Systèmes",
+  "year": "2025",
+  "sub": "Dassault Systèmes · 2025",
+  "desc": "SOLIDWORKS Drawing Tools Professional — verified credential issued by Dassault Systèmes in 2025.",
+  "result": "",
+  "tags": [
+   "SOLIDWORKS",
+   "Verified",
+   "Dassault Systèmes"
+  ],
+  "images": [
+   "assets/images/certificates/cert-7.webp"
+  ],
+  "badge": "✓ Verified",
+  "bg": "",
+  "icon": "🎓",
+  "model": "",
+  "explore": "",
+  "video": "",
+  "link": "",
+  "caseStudy": [],
+  "featured": false,
+  "hidden": false
+ }
+]
