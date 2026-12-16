@@ -84,3 +84,26 @@ body:not(.ready) #home{opacity:0;pointer-events:none}
   #sw-row button,#sw-row .custom{width:18px;height:18px}
   #status{font-size:9.5px;padding:6px 8px;right:8px;top:8px;max-width:44vw}
 }
+
+/* ---- phones: rainbow ring around Home, colours open in an arc above it ---- */
+@media (max-width:600px){
+  #home{z-index:2}
+  #swatches,#swatches.open{left:50%;right:auto;bottom:5px;width:64px;height:64px;margin-left:-32px;padding:0;
+    display:block;background:none;border:0;backdrop-filter:none;z-index:1}
+  html.embedded #swatches{left:calc(50% + 23px)}
+  #sw-toggle{width:64px;height:64px;display:block}
+  #sw-toggle::before{inset:4px;background:#15191f;border:3px solid var(--cur,#4ab0b3);box-shadow:none;transition:border-color .5s}
+  #sw-row,#swatches.open #sw-row{position:absolute;left:32px;top:32px;display:block;width:0;height:0;
+    max-width:none;max-height:none;margin:0;padding:0;overflow:visible}
+  #sw-row button,#sw-row .custom{position:absolute;left:-15px;top:-15px;width:30px;height:30px}
+  #sw-row>*{transform:scale(.2)}
+  #swatches.open #sw-row>*{transform:translate(var(--x),var(--y))}
+  #swatches.open #sw-row>*:hover{transform:translate(var(--x),var(--y)) scale(1.12)}
+  #sw-row>:nth-child(1){--x:-84px;--y:0px}
+  #sw-row>:nth-child(2){--x:-73px;--y:-42px}
+  #sw-row>:nth-child(3){--x:-42px;--y:-73px}
+  #sw-row>:nth-child(4){--x:0px;--y:-84px}
+  #sw-row>:nth-child(5){--x:42px;--y:-73px}
+  #sw-row>:nth-child(6){--x:73px;--y:-42px}
+  #sw-row>:nth-child(7){--x:84px;--y:0px}
+}
