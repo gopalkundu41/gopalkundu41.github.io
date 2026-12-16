@@ -134,6 +134,13 @@
     .hv-gutter:hover { color: var(--teal-bright); }
     @keyframes hvBob { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 
+    /* Testimonials call-to-action buttons */
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; margin-top: 3rem; }
+    @media (max-width: 600px) {
+      .cta-row { flex-direction: column; align-items: stretch; gap: 12px; width: min(100%, 280px); margin-inline: auto; }
+      .cta-row .btn { justify-content: center; text-align: center; }
+    }
+
     .form-status{margin:12px 0 0;font-size:.88rem;line-height:1.5;min-height:1.3em}
     .form-status.ok{color:#2e9e6b}
     .form-status.err{color:#e5484d}

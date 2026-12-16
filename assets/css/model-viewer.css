@@ -68,6 +68,9 @@ body:not(.ready) #home{opacity:0;pointer-events:none}
 #viewer.selecting{cursor:crosshair}
 
 @media (max-width:600px){
+  /* Embedded on the home page, the frame is 46px narrower than the screen (scroll strip on the right),
+     so shift by half of that to line up with the profile picture */
+  html.embedded #home{left:calc(50% + 23px)}
   #home{width:42px;height:42px;bottom:16px}
   #swatches{right:8px;bottom:16px;flex-direction:column-reverse;padding:5px}
   #swatches.open{padding:12px 5px 5px}
