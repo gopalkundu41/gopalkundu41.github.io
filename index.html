@@ -76,6 +76,7 @@
         "3DEXPERIENCE",
         "AutoCAD",
         "Fusion 360",
+        "Autodesk Inventor",
         "Bicycle frame design",
         "Sheet metal design",
         "Weldment design",
@@ -143,7 +144,7 @@
       window.addEventListener('load', function () { setTimeout(loadMV, 12000); });
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/main.css?v=2" />
 </head>
 <body>
 
@@ -198,7 +199,7 @@
   <!-- 3D VIEWER (first thing on the home page) -->
   <section class="home-viewer" id="homeViewer">
     <div class="hv-left" aria-hidden="true"></div>
-    <iframe id="homeViewerFrame" src="model-viewer.html" title="Interactive exploded 3D model viewer" allowfullscreen></iframe>
+    <iframe id="homeViewerFrame" src="model-viewer.html?v=2" title="Interactive exploded 3D model viewer" allowfullscreen></iframe>
     <div class="hv-gutter" id="hvGutter" title="Scroll down" onclick="document.getElementById('homeHero').scrollIntoView({behavior:'smooth'})">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
       <span>Scroll</span>
@@ -305,9 +306,9 @@
           <div class="tool-plate"><img class="wide" src="assets/images/tools/catia.webp" alt="CATIA logo" width="440" height="115" loading="lazy" decoding="async"></div>
           <div class="tool-name">CATIA V6</div><div class="tool-meta">92%</div>
         </div>
-        <div class="tool-tile" role="listitem" style="--i:2;--tc:#005386" title="3DEXPERIENCE — 90%">
-          <div class="tool-plate"><img class="wide" src="assets/images/tools/3dexperience.webp" alt="3DEXPERIENCE logo" width="440" height="140" loading="lazy" decoding="async"></div>
-          <div class="tool-name">3DEXPERIENCE</div><div class="tool-meta">90%</div>
+        <div class="tool-tile" role="listitem" style="--i:2;--tc:#DCAF07" title="Autodesk Inventor">
+          <div class="tool-plate"><img class="mark" src="assets/images/tools/inventor.webp" alt="Autodesk Inventor logo" width="264" height="280" loading="lazy" decoding="async"></div>
+          <div class="tool-name">Autodesk Inventor</div>
         </div>
         <div class="tool-tile" role="listitem" style="--i:3;--tc:#D3202A" title="AutoCAD — 88%">
           <div class="tool-plate"><img class="mark" src="assets/images/tools/autocad.webp" alt="AutoCAD logo" width="258" height="280" loading="lazy" decoding="async"></div>
@@ -327,11 +328,15 @@
           <div class="tool-plate"><img class="mark" src="assets/images/tools/plm.webp" alt="PLM Software logo" width="280" height="280" loading="lazy" decoding="async"></div>
           <div class="tool-name">PLM Software</div><div class="tool-meta">87%</div>
         </div>
-        <div class="tool-tile" role="listitem" style="--i:1;--tc:#009999" title="Teamcenter — 85%">
+        <div class="tool-tile" role="listitem" style="--i:1;--tc:#005386" title="3DEXPERIENCE — 90%">
+          <div class="tool-plate"><img class="wide" src="assets/images/tools/3dexperience.webp" alt="3DEXPERIENCE logo" width="440" height="140" loading="lazy" decoding="async"></div>
+          <div class="tool-name">3DEXPERIENCE</div><div class="tool-meta">90%</div>
+        </div>
+        <div class="tool-tile" role="listitem" style="--i:2;--tc:#009999" title="Teamcenter — 85%">
           <div class="tool-plate"><img class="wide" src="assets/images/tools/teamcenter.webp" alt="Siemens Teamcenter logo" width="440" height="149" loading="lazy" decoding="async"></div>
           <div class="tool-name">Teamcenter (Siemens)</div><div class="tool-meta">85%</div>
         </div>
-        <div class="tool-tile" role="listitem" style="--i:2;--tc:#7B3F98" title="Design Automation (VBA/Macros) — 80%">
+        <div class="tool-tile" role="listitem" style="--i:3;--tc:#7B3F98" title="Design Automation (VBA/Macros) — 80%">
           <div class="tool-plate"><img class="wide" src="assets/images/tools/vba.webp" alt="Microsoft Visual Basic for Applications logo" width="440" height="118" loading="lazy" decoding="async"></div>
           <div class="tool-name">VBA / Macros</div><div class="tool-meta">80%</div>
         </div>
@@ -409,7 +414,9 @@
            style="display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:0.85rem 1.1rem;text-decoration:none;transition:var(--transition);"
            onmouseover="this.style.borderColor='#f47f24';this.style.transform='translateX(4px)'"
            onmouseout="this.style.borderColor='var(--border)';this.style.transform='translateX(0)'">
-          <img src="assets/images/tools/credly.webp" alt="Credly logo" width="36" height="36" loading="lazy" decoding="async" style="width:36px;height:36px;border-radius:8px;flex-shrink:0;display:block;">
+          <div style="width:36px;height:36px;background:#f47f2422;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <img src="assets/images/tools/credly-mark.webp" alt="Credly logo" width="18" height="18" loading="lazy" decoding="async" style="display:block;">
+          </div>
           <div style="flex:1;">
             <div style="font-size:0.88rem;font-weight:600;color:var(--text);">Credly</div>
             <div style="font-family:var(--font-mono);font-size:0.67rem;color:var(--text3);margin-top:1px;">Verified SolidWorks Badges</div>
