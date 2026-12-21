@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (!dark) document.documentElement.classList.add('light');
+      } catch (e) {}
+    })();
+  </script>
+  <title>SOLIDWORKS Bicycle CAD Design | Gopal Kundu</title>
+  <meta name="description" content="SOLIDWORKS bicycle CAD design for frames, complete bicycle assemblies and components. Explore project examples and request a custom design quote." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://gopalkundu.com/bicycle-cad-design.html" />
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SOLIDWORKS Bicycle CAD Design | Gopal Kundu" />
+  <meta property="og:description" content="Bicycle frames, components and complete assemblies modeled in SOLIDWORKS, with manufacturing drawings and BOMs available by project scope." />
+  <meta property="og:url" content="https://gopalkundu.com/bicycle-cad-design.html" />
+  <meta property="og:site_name" content="Gopal Kundu" />
+  <meta property="og:image" content="https://gopalkundu.com/assets/images/brand/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SOLIDWORKS Bicycle CAD Design | Gopal Kundu" />
+  <meta name="twitter:description" content="Bicycle frames, components and complete assemblies modeled in SOLIDWORKS." />
+  <meta name="twitter:image" content="https://gopalkundu.com/assets/images/brand/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css?v=3" />
+  <style>
+    .service-nav { border-bottom: 1px solid var(--border); background: var(--nav-bg); }
+    .service-nav-inner { position: relative; top: auto; right: auto; bottom: auto; left: auto; z-index: auto; height: auto; max-width: var(--container); min-height: var(--nav-h); margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .service-nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(.8rem, 2vw, 2rem); }
+    .service-nav-links a { color: var(--text2); text-decoration: none; font: 500 .72rem var(--font-mono); letter-spacing: .05em; text-transform: uppercase; }
+    .service-nav-links a:hover { color: var(--teal); }
+    .service-main { min-height: 80vh; background: linear-gradient(180deg, var(--bg2), var(--bg)); }
+    .service-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-top: clamp(3rem, 8vw, 6rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
+    .service-hero h1 { font: 800 clamp(2.4rem, 5vw, 4.5rem)/1.04 var(--font-display); letter-spacing: -.04em; margin: .4rem 0 1.2rem; }
+    .service-lead { max-width: 660px; color: var(--text2); font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.8; }
+    .service-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.7rem; }
+    .service-hero-visual { overflow: hidden; border: 1px solid var(--border2); border-radius: var(--r2); background: var(--surface); box-shadow: var(--shadow-md); }
+    .service-hero-visual img { display: block; width: 100%; height: auto; }
+    .service-hero-visual figcaption { padding: .8rem 1rem; color: var(--text2); font-size: .78rem; }
+    .service-intro { max-width: 780px; color: var(--text2); margin: -.5rem 0 2rem; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .service-card { padding: 1.4rem; border: 1px solid var(--border); border-radius: var(--r2); background: var(--surface); }
+    .service-card h3 { margin-bottom: .6rem; color: var(--text); font: 700 1.15rem var(--font-display); }
+    .service-card p { color: var(--text2); }
+    .service-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .service-project { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r2); background: var(--surface); }
+    .service-project img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface2); }
+    .service-project-body { padding: 1.2rem; }
+    .service-project h3 { margin-bottom: .5rem; font: 700 1.1rem var(--font-display); }
+    .service-project p { color: var(--text2); font-size: .9rem; }
+    .service-process { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; counter-reset: step; }
+    .service-step { padding: 1.2rem; border-top: 1px solid var(--border2); color: var(--text2); }
+    .service-step::before { counter-increment: step; content: "0" counter(step); display: block; margin-bottom: .7rem; color: var(--teal); font: 500 .75rem var(--font-mono); }
+    .service-step h3 { margin-bottom: .35rem; color: var(--text); font: 700 1rem var(--font-display); }
+    .service-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .service-faq article { padding: 1.2rem; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); }
+    .service-faq h3 { margin-bottom: .45rem; font: 700 1rem var(--font-display); }
+    .service-faq p { color: var(--text2); font-size: .9rem; }
+    .service-cta { margin: 0 auto 4rem; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--border2); border-radius: var(--r2); background: var(--surface); text-align: center; }
+    .service-cta p { max-width: 650px; margin: 0 auto 1.2rem; color: var(--text2); }
+    .service-footer { padding: 1.5rem var(--gutter); border-top: 1px solid var(--border); text-align: center; color: var(--text2); font-size: .85rem; }
+    .service-footer a { color: var(--teal); }
+    @media (max-width: 800px) {
+      .service-hero { grid-template-columns: 1fr; }
+      .service-hero-visual { max-width: 620px; }
+      .service-grid, .service-projects { grid-template-columns: 1fr; }
+      .service-process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .service-nav-inner { align-items: flex-start; flex-direction: column; padding-top: .8rem; padding-bottom: .8rem; }
+      .service-faq, .service-process { grid-template-columns: 1fr; }
+      .service-actions .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://gopalkundu.com/bicycle-cad-design.html#service",
+    "name": "SOLIDWORKS Bicycle CAD Design",
+    "url": "https://gopalkundu.com/bicycle-cad-design.html",
+    "description": "Bicycle frame, component and complete assembly CAD design using SOLIDWORKS, with manufacturing drawings and BOM documentation available by project scope.",
+    "serviceType": ["Bicycle CAD design", "Bicycle frame design", "Bicycle component design", "SOLIDWORKS 3D modeling"],
+    "areaServed": "Worldwide",
+    "provider": {
+      "@type": "Person",
+      "@id": "https://gopalkundu.com/#person",
+      "name": "Gopal Kundu",
+      "url": "https://gopalkundu.com/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="service-nav">
+    <nav class="service-nav-inner" aria-label="Main navigation">
+      <a class="nav-logo" href="index.html">Gopal<span>.</span></a>
+      <div class="service-nav-links">
+        <a href="index.html">Home</a>
+        <a href="#service-projects">Project examples</a>
+        <a href="#process">How it works</a>
+        <a href="mailto:gkundu41@gmail.com?subject=Bicycle%20CAD%20project">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="service-main">
+    <section class="section service-hero">
+      <div>
+        <div class="section-label">Bicycle CAD design</div>
+        <h1>SOLIDWORKS bicycle design, from frame to full assembly</h1>
+        <p class="service-lead">I create CAD models for bicycle frames, individual components and complete assemblies. Depending on your brief, the work can include parametric parts, assembly structure, 2D manufacturing drawings and a BOM. I’m based in Dhaka, Bangladesh, and work with clients internationally.</p>
+        <div class="service-actions">
+          <a class="btn btn-primary" href="mailto:gkundu41@gmail.com?subject=Bicycle%20CAD%20project">Discuss your bicycle CAD project</a>
+          <a class="btn btn-ghost" href="#service-projects">See bicycle project examples</a>
+        </div>
+      </div>
+      <figure class="service-hero-visual">
+        <img src="assets/images/projects/complete-bicycle-3d-model-in-solidwork-01.jpg" alt="SOLIDWORKS model of a complete bicycle assembly" width="1548" height="868" fetchpriority="high" decoding="async" />
+        <figcaption>Complete bicycle assembly project</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="bicycle-services-heading">
+      <div class="section-label">What I can help with</div>
+      <h2 class="section-title" id="bicycle-services-heading">Bicycle CAD services</h2>
+      <p class="service-intro">The deliverables depend on the project requirements. We can agree the scope, reference materials and required file formats before work begins.</p>
+      <div class="service-grid">
+        <article class="service-card">
+          <h3>Frames and complete assemblies</h3>
+          <p>Model a bicycle as a structured assembly, including frame, fork, wheels, drivetrain and related components.</p>
+        </article>
+        <article class="service-card">
+          <h3>Bicycle parts and components</h3>
+          <p>Develop individual parts such as stems, forks, handlebars, derailleurs and hubs from supplied specifications.</p>
+        </article>
+        <article class="service-card">
+          <h3>Drawings and design handoff</h3>
+          <p>Where the scope calls for it, prepare 2D manufacturing drawings, GD&amp;T and BOM documentation alongside the CAD model.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="service-projects" aria-labelledby="bicycle-projects-heading">
+      <div class="section-label">Selected work</div>
+      <h2 class="section-title" id="bicycle-projects-heading">Bicycle design project examples</h2>
+      <p class="service-intro">These examples show different kinds of bicycle CAD work, from complete assemblies to individual components.</p>
+      <div class="service-projects">
+        <article class="service-project">
+          <img src="assets/images/projects/complete-bicycle-3d-model-in-solidwork-02.jpg" alt="Detail view from a complete bicycle CAD assembly" width="1548" height="872" loading="lazy" decoding="async" />
+          <div class="service-project-body">
+            <h3>Complete bicycle assembly</h3>
+            <p>Frame, fork, drivetrain, wheels and hardware modeled as a complete assembly, with individual part files, BOM and 2D manufacturing documentation. The factory accepted the files, and the client returned for three further iterations.</p>
+          </div>
+        </article>
+        <article class="service-project">
+          <img src="assets/images/projects/3d-bicycle-part-design-in-solidworks-01.jpg" alt="Bicycle component modeled in SOLIDWORKS" width="1539" height="866" loading="lazy" decoding="async" />
+          <div class="service-project-body">
+            <h3>Bicycle component design</h3>
+            <p>Component modeling work covering stems, forks, handlebars, derailleurs and hubs. One project delivered 15 parts in five days, accepted without revisions.</p>
+          </div>
+        </article>
+        <article class="service-project">
+          <img src="assets/images/projects/full-bmx-bike-3d-model-in-solidworks-01.jpg" alt="Full BMX bicycle 3D model" width="1280" height="800" loading="lazy" decoding="async" />
+          <div class="service-project-body">
+            <h3>Full BMX bike model</h3>
+            <p>A complete BMX assembly with frame, fork, wheels and drivetrain. Renders from the project were used in the client’s crowdfunding pitch.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="process" aria-labelledby="process-heading">
+      <div class="section-label">Project approach</div>
+      <h2 class="section-title" id="process-heading">From brief to CAD handoff</h2>
+      <div class="service-process">
+        <article class="service-step"><h3>Share the brief</h3><p>Send sketches, dimensions, reference images or existing CAD, along with your intended use and deadlines.</p></article>
+        <article class="service-step"><h3>Agree scope</h3><p>Confirm the parts or assembly, key requirements, review milestones and final file formats.</p></article>
+        <article class="service-step"><h3>Review the model</h3><p>Review progress and request adjustments against the agreed requirements.</p></article>
+        <article class="service-step"><h3>Receive deliverables</h3><p>Get the agreed CAD files and, when included in scope, drawings and BOM documentation.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="section-label">Before you get started</div>
+      <h2 class="section-title" id="faq-heading">Bicycle CAD design questions</h2>
+      <div class="service-faq">
+        <article>
+          <h3>What should I provide to start?</h3>
+          <p>Share the dimensions or specifications you have, sketches or reference images, the target manufacturing method and the file formats you need. We can clarify missing requirements during scoping.</p>
+        </article>
+        <article>
+          <h3>Can you model a complete bicycle, not just a frame?</h3>
+          <p>Yes. The portfolio includes complete bicycle and BMX assemblies as well as individual bicycle component projects.</p>
+        </article>
+        <article>
+          <h3>Can the project include manufacturing drawings?</h3>
+          <p>Yes. 2D drawings, GD&amp;T and BOM documentation can be included when they are part of the agreed project scope.</p>
+        </article>
+        <article>
+          <h3>Which file formats will I receive?</h3>
+          <p>Deliverable formats are agreed for each project. Include the CAD software and file types required by your team or manufacturer when you request a quote.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section service-cta" aria-labelledby="service-cta-heading">
+      <div class="section-label">Start a conversation</div>
+      <h2 class="section-title" id="service-cta-heading">Have a bicycle design brief?</h2>
+      <p>Send the project goal, available references, required deliverables and target timeline. I’ll review the scope with you.</p>
+      <a class="btn btn-primary" href="mailto:gkundu41@gmail.com?subject=Bicycle%20CAD%20project">Email Gopal about your project</a>
+    </section>
+  </main>
+
+  <footer class="service-footer">
+    <p>Gopal Kundu · Mechanical Design Engineer · Dhaka, Bangladesh</p>
+    <p><a href="index.html">Back to portfolio</a> · <a href="mailto:gkundu41@gmail.com">Email</a></p>
+  </footer>
+</body>
+</html>
