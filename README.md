@@ -7,7 +7,7 @@ Live: https://gopalkundu.com
 
 ```
 ├── index.html               Main page (markup only)
-├── bicycle-cad-design.html  Search landing page for bicycle CAD services
+├── bicycle-cad-design/      Search landing page for bicycle CAD services
 ├── model-viewer.html        3D exploded-view page (embedded in the home page via iframe)
 ├── Gopal-Kundu-Resume.pdf   Kept at the root so the public link keeps working
 ├── favicon.ico              Must stay at the root
