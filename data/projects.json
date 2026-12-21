@@ -182,7 +182,7 @@
   "badge": "Popular",
   "bg": "linear-gradient(135deg,#0f1520,#1a2035)",
   "icon": "⚙️",
-  "model": "assets/models/project-2.glb",
+  "model": "",
   "explore": "",
   "caseStudy": [
    {
@@ -235,7 +235,7 @@
   "badge": "Repeat Client",
   "bg": "linear-gradient(135deg,#1a1510,#2a2015)",
   "icon": "🏁",
-  "model": "assets/models/project-4.glb",
+  "model": "",
   "explore": "",
   "caseStudy": [
    {
@@ -282,7 +282,7 @@
   "badge": "",
   "bg": "",
   "icon": "",
-  "model": "assets/models/project-3.glb",
+  "model": "",
   "explore": "",
   "caseStudy": [
    {
@@ -335,7 +335,7 @@
   "badge": "",
   "bg": "linear-gradient(135deg,#100a1a,#1e1530)",
   "icon": "🔩",
-  "model": "assets/models/project-5.glb",
+  "model": "",
   "explore": "",
   "caseStudy": [
    {
@@ -383,7 +383,7 @@
   "badge": "",
   "bg": "linear-gradient(135deg,#071428,#0d1c36)",
   "icon": "📐",
-  "model": "assets/models/project-6.glb",
+  "model": "",
   "explore": "",
   "caseStudy": [
    {
