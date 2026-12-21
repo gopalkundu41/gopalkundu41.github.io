@@ -1,14 +1,14 @@
 [
  {
   "kind": "project",
-  "title": "EBIKE Model",
-  "sub": "",
+  "title": "Electric Bicycle (eBike) 3D Model",
+  "sub": "Electric Bicycle · 3D Model",
   "cat": "Bicycle & Frames",
   "client": "USA",
   "year": "",
-  "desc": "EBIKE Model",
+  "desc": "Electric bicycle 3D model, shown in a series of project images and a linked video.",
   "result": "",
-  "tags": [],
+  "tags": ["eBike", "3D Modelling"],
   "video": "https://www.youtube.com/watch?v=NHTZkuLd1jo&list=PLmuvsiRvlYsHKk-gxltS24V3BG-MO3-G7",
   "model": "",
   "explore": "",
@@ -36,12 +36,7 @@
    "assets/images/projects/ebike-model-19.jpg",
    "assets/images/projects/ebike-model-21.jpg"
   ],
-  "caseStudy": [
-   {
-    "label": "Problem",
-    "html": "EBIKE Model"
-   }
-  ],
+  "caseStudy": [],
   "featured": false,
   "hidden": false,
   "id": "pmxbbcwlm"
@@ -52,7 +47,7 @@
   "cat": "3D print",
   "client": "",
   "year": "",
-  "desc": "https://lnkd.in/gH4hQHax",
+  "desc": "1:24 scale 3D model of the Aston Martin DB5 Goldfinger Edition.",
   "result": "",
   "tags": [],
   "video": "",
@@ -80,7 +75,7 @@
  },
  {
   "id": "seed-1",
-  "title": "Complete Bicycle 3D Model in SolidWorks",
+  "title": "Complete Bicycle 3D Model in SOLIDWORKS",
   "cat": "Bicycle & Frames",
   "client": "Global clients",
   "sub": "Full Assembly · Bicycle Design",
@@ -117,11 +112,11 @@
    },
    {
     "label": "Solution",
-    "html": "Delivered a fully parametric SolidWorks assembly with 2D manufacturing drawings, GD&amp;amp;amp;T, and BOM documentation."
+    "html": "Delivered a fully parametric SOLIDWORKS assembly with 2D manufacturing drawings, GD&amp;T, and BOM documentation."
    },
    {
     "label": "Result",
-    "html": "&amp;lt;strong&amp;gt;Factory accepted files directly.&amp;lt;/strong&amp;gt; Client returned for 3 further iterations. Rated ★★★★★"
+    "html": "<strong>Factory accepted files directly.</strong> Client returned for 3 further iterations. Rated ★★★★★"
    }
   ],
   "featured": true,
@@ -133,14 +128,14 @@
   "kind": "project"
  },
  {
-  "title": "1:24 Bugatti Veyron  Scale model for 3D print",
+  "title": "1:24 Bugatti Veyron Scale Model for 3D Printing",
   "sub": "Full Assembly",
   "cat": "3D print",
   "client": "Bangladesh",
   "year": "2026",
-  "desc": "1:24 Bugatti Veyron  Scale model for 3D print",
+  "desc": "1:24 scale Bugatti Veyron model prepared for 3D printing.",
   "result": "",
-  "tags": [],
+  "tags": ["1:24 Scale", "3D Printing"],
   "video": "",
   "model": "",
   "explore": "",
@@ -195,7 +190,7 @@
    },
    {
     "label": "Result",
-    "html": "&amp;lt;strong&amp;gt;15 part files delivered in 5 days.&amp;lt;/strong&amp;gt; All accepted without revision. ★★★★★"
+    "html": "<strong>15 part files delivered in 5 days.</strong> All accepted without revision. ★★★★★"
    }
   ],
   "featured": true,
@@ -208,18 +203,13 @@
  },
  {
   "id": "seed-4",
-  "title": "CAR BODY MODELING For 3D PRINT",
+  "title": "Car Body Model for 3D Printing",
   "cat": "3D print",
   "client": "Sweden",
   "sub": "Client Project · Sweden",
-  "desc": "Ongoing collaboration with a Swedish bicycle brand delivering iterative frame geometry updates — tube profiles, wall modifications, and re-drafted 2D manufacturing sheets across 6 project milestones.",
-  "result": "6 iterations delivered on schedule; partnership ongoing",
-  "tags": [
-   "SolidWorks",
-   "Frame Geometry",
-   "Iterative Design",
-   "2D Drawings"
-  ],
+  "desc": "Car body model prepared for 3D printing.",
+  "result": "",
+  "tags": ["Automotive", "3D Printing"],
   "images": [
    "assets/images/projects/car-body-modeling-for-3d-print-01.jpg",
    "assets/images/projects/car-body-modeling-for-3d-print-02.jpg",
@@ -237,20 +227,7 @@
   "icon": "🏁",
   "model": "",
   "explore": "",
-  "caseStudy": [
-   {
-    "label": "Problem",
-    "html": "Swedish client needed iterative frame geometry updates across multiple milestones — previous designer produced files that required constant re-work."
-   },
-   {
-    "label": "Solution",
-    "html": "Delivered fully parametric frames so geometry changes only required parameter inputs — no full remodel needed per iteration."
-   },
-   {
-    "label": "Result",
-    "html": "&amp;amp;lt;strong&amp;amp;gt;6 design iterations delivered on schedule.&amp;amp;lt;/strong&amp;amp;gt; Client partnership ongoing. ★★★★★"
-   }
-  ],
+  "caseStudy": [],
   "featured": false,
   "hidden": false,
   "year": "",
@@ -295,7 +272,7 @@
    },
    {
     "label": "Result",
-    "html": "&amp;lt;strong&amp;gt;Renders used in crowdfunding pitch.&amp;lt;/strong&amp;gt; Client became a repeat customer. ★★★★★"
+    "html": "<strong>Renders used in crowdfunding pitch.</strong> Client became a repeat customer. ★★★★★"
    }
   ],
   "featured": true,
@@ -308,18 +285,13 @@
  },
  {
   "id": "seed-5",
-  "title": "1:35 Scale Pacific p16 Model for 3D printing",
+  "title": "1:35 Scale Pacific P16 Model for 3D Printing",
   "cat": "3D print",
   "client": "Slovakia",
   "sub": "Client Project · Slovakia",
-  "desc": "1:35 Scale Pacific p16 Model for 3D printing",
+  "desc": "1:35 scale Pacific P16 model prepared for 3D printing.",
   "result": "Delivered 2 days early; factory submitted files directly",
-  "tags": [
-   "SolidWorks",
-   "Production Ready",
-   "GD&T",
-   "Fast Delivery"
-  ],
+  "tags": ["1:35 Scale", "3D Printing", "SOLIDWORKS"],
   "images": [
    "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-01.jpg",
    "assets/images/projects/1-35-scale-pacific-p16-model-for-3d-pr-02.jpg",
@@ -337,20 +309,7 @@
   "icon": "🔩",
   "model": "",
   "explore": "",
-  "caseStudy": [
-   {
-    "label": "Problem",
-    "html": "Slovakia-based manufacturer needed a custom frame built to exact specs in 3 weeks for a trade show deadline."
-   },
-   {
-    "label": "Solution",
-    "html": "Full parametric SolidWorks model + complete 2D drawings + manufacturing documentation packaged for direct factory submission."
-   },
-   {
-    "label": "Result",
-    "html": "&amp;amp;lt;strong&amp;amp;gt;Delivered 2 days early.&amp;amp;lt;/strong&amp;amp;gt; Files submitted to factory without modification. ★★★★★"
-   }
-  ],
+  "caseStudy": [],
   "featured": false,
   "hidden": false,
   "year": "",
@@ -396,7 +355,7 @@
    },
    {
     "label": "Result",
-    "html": "&amp;amp;lt;strong&amp;amp;gt;3 clients on ongoing retainer.&amp;amp;lt;/strong&amp;amp;gt; Average engagement: 6+ months. ★★★★★"
+    "html": "<strong>3 clients on ongoing retainer.</strong> Average engagement: 6+ months. ★★★★★"
    }
   ],
   "featured": false,
