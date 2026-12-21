@@ -146,7 +146,7 @@
     const cs = (p.caseStudy || []).filter(c => c.label && c.html).map(c => `<div class="pm-case-item"><b>${esc(c.label)}</b><p>${c.html}</p></div>`).join('');
     const link = safeUrl(p.link), explore = p.explore ? `<a class="btn btn-outline-teal pf-sm" href="${esc(p.explore)}" target="_blank" rel="noopener">🧊 Explore in 3D</a>` : '';
     const projectCta = p.kind === 'certificate' ? '' : isBicycleProject(p)
-      ? '<a class="btn btn-primary pf-sm" href="/bicycle-cad-design/">Start a similar project</a>'
+      ? '<button type="button" class="btn btn-primary pf-sm" onclick="window.location.assign(\'https://gopalkundu.com/bicycle-cad-design\')">Start a similar project</button>'
       : '<button class="btn btn-primary pf-sm" onclick="closeProject();showPage(\'contact\')">Start a similar project</button>';
     const meta = [p.client && [p.kind === 'certificate' ? 'Issuer' : 'Client', p.client], p.year && ['Year', p.year], p.cat && ['Category', p.cat]].filter(Boolean).map(m => `<div><span>${m[0]}</span>${esc(m[1])}</div>`).join('');
     $('pmContent').innerHTML = `
