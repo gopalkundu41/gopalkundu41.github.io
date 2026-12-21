@@ -145,7 +145,9 @@
     const none = !imgs && !vid && !mdl ? `<div class="pm-noimg">${esc(p.icon || iconFor(p.cat))}</div>` : '';
     const cs = (p.caseStudy || []).filter(c => c.label && c.html).map(c => `<div class="pm-case-item"><b>${esc(c.label)}</b><p>${c.html}</p></div>`).join('');
     const link = safeUrl(p.link), explore = p.explore ? `<a class="btn btn-outline-teal pf-sm" href="${esc(p.explore)}" target="_blank" rel="noopener">🧊 Explore in 3D</a>` : '';
-    const bicycleService = isBicycleProject(p) ? '<a class="btn btn-outline-teal pf-sm" href="bicycle-cad-design.html">Bicycle CAD design services ↗</a>' : '';
+    const projectCta = p.kind === 'certificate' ? '' : isBicycleProject(p)
+      ? '<a class="btn btn-primary pf-sm" href="bicycle-cad-design.html">Start a similar project</a>'
+      : '<button class="btn btn-primary pf-sm" onclick="closeProject();showPage(\'contact\')">Start a similar project</button>';
     const meta = [p.client && [p.kind === 'certificate' ? 'Issuer' : 'Client', p.client], p.year && ['Year', p.year], p.cat && ['Category', p.cat]].filter(Boolean).map(m => `<div><span>${m[0]}</span>${esc(m[1])}</div>`).join('');
     $('pmContent').innerHTML = `
       <div class="pm-head"><h3 class="pm-title">${esc(p.title)}</h3>
@@ -155,7 +157,7 @@
       <div class="pm-body">${meta ? `<div class="pm-meta">${meta}</div>` : ''}<p class="pm-desc">${esc(p.desc)}</p>
         ${p.result ? `<div class="pm-result">${esc(p.result)}</div>` : ''}${cs ? `<div class="pm-case">${cs}</div>` : ''}
         <div class="project-tags">${p.tags.map(t => `<span class="project-tag">${esc(t)}</span>`).join('')}</div>
-        <div class="pm-foot">${link ? `<a class="btn btn-outline-teal pf-sm" href="${esc(link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'View project')} ↗</a>` : ''}${explore}${bicycleService}${p.kind === 'certificate' ? '' : `<button class="btn btn-primary pf-sm" onclick="closeProject();showPage('contact')">Start a similar project</button>`}</div></div>`;
+        <div class="pm-foot">${link ? `<a class="btn btn-outline-teal pf-sm" href="${esc(link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'View project')} ↗</a>` : ''}${explore}${projectCta}</div></div>`;
     $('pmOverlay').classList.add('open'); $('pmOverlay').scrollTop = 0; document.body.style.overflow = 'hidden';
   }
   function closeProject() { $('pmOverlay').classList.remove('open'); $('pmContent').innerHTML = ''; if (!$('edOverlay').classList.contains('open')) document.body.style.overflow = ''; }
