@@ -82,7 +82,7 @@ const SHOP_ITEMS = [
     image: 'assets/images/shop/mountain-bike-2.webp',
     market: 'CGTrader',
     url: 'https://www.cgtrader.com/3d-models/vehicle/bicycle/mountain-bike-b0660c17-9c6a-4c36-bb62-9147567a94d9',
-    price: '',
+    price: '$15 USD',
     desc: 'Second mountain bike model, listed on CGTrader as animated and rigged.',
     tags: ['Bicycle', 'Animated', 'Rigged'],
     icon: '🚵'
