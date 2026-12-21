@@ -27,6 +27,9 @@
   // ---------- rendering ----------
   const CUBE = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8 4.4v9.6l-8 4.4-8-4.4V7.2z"/><path d="M4 7.2l8 4.4 8-4.4M12 11.6v9.6"/></svg>';
   function adminHTML(p) { return isOwner() ? `<div class="card-admin"><button title="Edit" onclick="openEditor('${p.id}')">✎ Edit</button><button title="Move up" onclick="moveProject('${p.id}',-1)">▲</button><button title="Move down" onclick="moveProject('${p.id}',1)">▼</button><button title="Duplicate" onclick="dupProject('${p.id}')">⧉</button><button title="${p.hidden ? 'Show' : 'Hide'}" onclick="hideProject('${p.id}')">${p.hidden ? '🙈' : '👁'}</button><button class="del" title="Delete" onclick="deleteProject('${p.id}')">🗑</button></div>` : ''; }
+  function isBicycleProject(p) {
+    return p.kind !== 'certificate' && /\b(bicycle|bike|bmx|e-?bike)\b/i.test([p.title, p.sub, p.cat, ...(p.tags || [])].join(' '));
+  }
   function tileHTML(p, i, arr) {
     const n = p.images.length, cover = p.images[0], pad = x => String(x).padStart(2, '0');
     const main = cover ? `<img class="pr-main-img" src="${esc(cover)}" alt="${esc(p.title)}" loading="lazy" />` : `<div class="pr-ph" style="background:${esc(p.bg || 'linear-gradient(135deg,#070a12,#0d1220)')}"><span>${esc(p.icon || iconFor(p.cat))}</span></div>`;
@@ -36,7 +39,7 @@
     return `<article class="pr-row${p.hidden ? ' is-hidden' : ''}${p.kind === 'certificate' ? ' is-cert' : ''}" data-id="${p.id}" data-cat="${esc(p.cat)}">${admin}
       <div class="pr-media${n > 1 ? '' : ' no-thumbs'}"><div class="pr-main">${main}<span class="pr-count">${pad(i + 1)} / ${pad(arr.length)}</span>${p.badge ? `<span class="pr-badge">${esc(p.badge)}</span>` : ''}${p.hidden ? '<span class="pr-badge hid">Hidden</span>' : ''}</div>${n > 1 ? `<div class="pr-thumbs">${th}</div>` : ''}</div>
       <div class="pr-info"><div class="pr-cat">${esc(p.cat)}</div><h3 class="pr-title">${esc(p.title)}</h3><div class="pr-sub">${esc((p.sub || p.client || '').replace(/ · /g, ' • '))}</div>
-      <p class="pr-desc">${esc(p.desc)}</p><div class="pr-tools">${tools}</div><button type="button" class="pr-view">${p.kind === 'certificate' ? 'View Certificate' : 'View Project'} <span>→</span></button></div></article>`;
+      <p class="pr-desc">${esc(p.desc)}</p><div class="pr-tools">${tools}</div><button type="button" class="pr-view">${p.kind === 'certificate' ? 'View Certificate' : 'View Project'} <span>→</span></button>${isBicycleProject(p) ? '<a class="pr-view pr-service-link" href="bicycle-cad-design.html">Bicycle CAD design services <span>→</span></a>' : ''}</div></article>`;
   }
   function prSwap(btn) {
     const row = btn.closest('.pr-row'), p = list().find(x => x.id === row.dataset.id), k = [...btn.parentNode.children].indexOf(btn);
@@ -157,7 +160,7 @@
   function closeProject() { $('pmOverlay').classList.remove('open'); $('pmContent').innerHTML = ''; if (!$('edOverlay').classList.contains('open')) document.body.style.overflow = ''; }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('pmOverlay').classList.contains('open') && !$('imgLightbox').classList.contains('active') && !$('edOverlay').classList.contains('open')) closeProject(); });
   ['projectsGrid', 'certGrid'].forEach(g => $(g).addEventListener('click', e => {
-    if (e.target.closest('.card-admin,.pr-thumbs')) return;
+    if (e.target.closest('.card-admin,.pr-thumbs,a')) return;
     const c = e.target.closest('.pr-row'); if (c) openById(c.dataset.id);
   }));
 

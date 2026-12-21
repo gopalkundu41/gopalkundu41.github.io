@@ -2540,6 +2540,7 @@
     .pr-tool{display:inline-flex;align-items:center;gap:.45rem;font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text2)}
     .pr-tool svg{color:var(--teal)}
     .pr-view{align-self:flex-start;background:none;border:none;padding:6px 0;margin-top:.4rem;font-family:var(--font-body);font-size:.88rem;color:var(--teal);cursor:pointer}
+    .pr-service-link{text-decoration:none}
     .pr-view span{display:inline-block;transition:transform .25s}
     .pr-row:hover .pr-view span{transform:translateX(5px)}
     .pr-row .card-admin{top:10px;right:10px;left:auto;justify-content:flex-end;width:auto;z-index:9}
