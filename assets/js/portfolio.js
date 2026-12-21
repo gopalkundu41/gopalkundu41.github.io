@@ -39,7 +39,7 @@
     return `<article class="pr-row${p.hidden ? ' is-hidden' : ''}${p.kind === 'certificate' ? ' is-cert' : ''}" data-id="${p.id}" data-cat="${esc(p.cat)}">${admin}
       <div class="pr-media${n > 1 ? '' : ' no-thumbs'}"><div class="pr-main">${main}<span class="pr-count">${pad(i + 1)} / ${pad(arr.length)}</span>${p.badge ? `<span class="pr-badge">${esc(p.badge)}</span>` : ''}${p.hidden ? '<span class="pr-badge hid">Hidden</span>' : ''}</div>${n > 1 ? `<div class="pr-thumbs">${th}</div>` : ''}</div>
       <div class="pr-info"><div class="pr-cat">${esc(p.cat)}</div><h3 class="pr-title">${esc(p.title)}</h3><div class="pr-sub">${esc((p.sub || p.client || '').replace(/ · /g, ' • '))}</div>
-      <p class="pr-desc">${esc(p.desc)}</p><div class="pr-tools">${tools}</div><button type="button" class="pr-view">${p.kind === 'certificate' ? 'View Certificate' : 'View Project'} <span>→</span></button>${isBicycleProject(p) ? '<a class="pr-view pr-service-link" href="bicycle-cad-design.html">Bicycle CAD design services <span>→</span></a>' : ''}</div></article>`;
+      <p class="pr-desc">${esc(p.desc)}</p><div class="pr-tools">${tools}</div><button type="button" class="pr-view">${p.kind === 'certificate' ? 'View Certificate' : 'View Project'} <span>→</span></button></div></article>`;
   }
   function prSwap(btn) {
     const row = btn.closest('.pr-row'), p = list().find(x => x.id === row.dataset.id), k = [...btn.parentNode.children].indexOf(btn);
@@ -145,6 +145,7 @@
     const none = !imgs && !vid && !mdl ? `<div class="pm-noimg">${esc(p.icon || iconFor(p.cat))}</div>` : '';
     const cs = (p.caseStudy || []).filter(c => c.label && c.html).map(c => `<div class="pm-case-item"><b>${esc(c.label)}</b><p>${c.html}</p></div>`).join('');
     const link = safeUrl(p.link), explore = p.explore ? `<a class="btn btn-outline-teal pf-sm" href="${esc(p.explore)}" target="_blank" rel="noopener">🧊 Explore in 3D</a>` : '';
+    const bicycleService = isBicycleProject(p) ? '<a class="btn btn-outline-teal pf-sm" href="bicycle-cad-design.html">Bicycle CAD design services ↗</a>' : '';
     const meta = [p.client && [p.kind === 'certificate' ? 'Issuer' : 'Client', p.client], p.year && ['Year', p.year], p.cat && ['Category', p.cat]].filter(Boolean).map(m => `<div><span>${m[0]}</span>${esc(m[1])}</div>`).join('');
     $('pmContent').innerHTML = `
       <div class="pm-head"><h3 class="pm-title">${esc(p.title)}</h3>
@@ -154,13 +155,13 @@
       <div class="pm-body">${meta ? `<div class="pm-meta">${meta}</div>` : ''}<p class="pm-desc">${esc(p.desc)}</p>
         ${p.result ? `<div class="pm-result">${esc(p.result)}</div>` : ''}${cs ? `<div class="pm-case">${cs}</div>` : ''}
         <div class="project-tags">${p.tags.map(t => `<span class="project-tag">${esc(t)}</span>`).join('')}</div>
-        <div class="pm-foot">${link ? `<a class="btn btn-outline-teal pf-sm" href="${esc(link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'View project')} ↗</a>` : ''}${explore}${p.kind === 'certificate' ? '' : `<button class="btn btn-primary pf-sm" onclick="closeProject();showPage('contact')">Start a similar project</button>`}</div></div>`;
+        <div class="pm-foot">${link ? `<a class="btn btn-outline-teal pf-sm" href="${esc(link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'View project')} ↗</a>` : ''}${explore}${bicycleService}${p.kind === 'certificate' ? '' : `<button class="btn btn-primary pf-sm" onclick="closeProject();showPage('contact')">Start a similar project</button>`}</div></div>`;
     $('pmOverlay').classList.add('open'); $('pmOverlay').scrollTop = 0; document.body.style.overflow = 'hidden';
   }
   function closeProject() { $('pmOverlay').classList.remove('open'); $('pmContent').innerHTML = ''; if (!$('edOverlay').classList.contains('open')) document.body.style.overflow = ''; }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('pmOverlay').classList.contains('open') && !$('imgLightbox').classList.contains('active') && !$('edOverlay').classList.contains('open')) closeProject(); });
   ['projectsGrid', 'certGrid'].forEach(g => $(g).addEventListener('click', e => {
-    if (e.target.closest('.card-admin,.pr-thumbs,a')) return;
+    if (e.target.closest('.card-admin,.pr-thumbs')) return;
     const c = e.target.closest('.pr-row'); if (c) openById(c.dataset.id);
   }));
 
