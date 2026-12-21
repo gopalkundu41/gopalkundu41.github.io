@@ -589,10 +589,8 @@
 
   // ===== FORM =====
   // ===== CONTACT FORM =====
-  // To receive messages straight to your inbox without opening the visitor's email app, create a free form at
-  // Leave the endpoint empty to open the visitor's email app with a pre-filled message.
-  const CONTACT_ENDPOINT = '';
-
+  // FormSubmit delivers submissions directly to the configured inbox.
+  const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/gkundu41@gmail.com';
   const CONTACT_ACCESS_KEY = '';
   const CONTACT_EMAIL = 'gkundu41@gmail.com';
 
@@ -620,8 +618,7 @@
     const orig = btn.textContent;
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      const payload = { name, first_name: first, last_name: last, email, subject, message };
-
+      const payload = { name, first_name: first, last_name: last, email, subject, message, _subject: subject, _template: 'table', _captcha: 'false', _honey: v('cfWebsite') };
       if (CONTACT_ACCESS_KEY) { payload.access_key = CONTACT_ACCESS_KEY; payload.from_name = 'Portfolio website'; }
       const r = await fetch(CONTACT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
