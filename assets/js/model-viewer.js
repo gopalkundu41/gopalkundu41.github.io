@@ -372,131 +372,6 @@ function toPaint(mt){
  return out;
 }
 
-// ===== Colour swatches: recolour the painted body parts (frame, fenders) =====
-// The scene lighting + ACES tone mapping brighten paint, so a picked colour would show up washed-out.
-// lookOf() models what the renderer does to a paint colour (gain/ambient fitted from test renders, then ACES),
-// and paintFor() inverts it, so a custom colour appears on screen close to what was picked.
-const LOOK_GAIN=1.4431,LOOK_AMB=0.0539;
-const A_IN=[0.59719,0.35458,0.04823,0.07600,0.90834,0.01566,0.02840,0.13383,0.83777];
-const A_OUT=[1.60475,-0.53108,-0.07367,-0.10208,1.10813,-0.00605,-0.00327,-0.07276,1.07602];
-const m3=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
-const toLin=c=>{c/=255;return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4)};
-const toSrgb=x=>255*(x<=0.0031308?x*12.92:1.055*Math.pow(x,1/2.4)-0.055);
-function lookOf(p,e){
- let v=m3(A_IN,p.map(x=>(LOOK_GAIN*x+LOOK_AMB)*e/0.6));
- v=v.map(x=>{const a=x*(x+0.0245786)-0.000090537,b=x*(0.983729*x+0.432951)+0.238081;return a/b});
- return m3(A_OUT,v).map(x=>toSrgb(Math.min(1,Math.max(0,x))));
-}
-function solve3(J,f){ // J*x=f by Cramer's rule
- const d=J[0]*(J[4]*J[8]-J[5]*J[7])-J[1]*(J[3]*J[8]-J[5]*J[6])+J[2]*(J[3]*J[7]-J[4]*J[6]);
- if(Math.abs(d)<1e-12)return null;
- const cr=(c)=>{const M=J.slice();M[c]=f[0];M[3+c]=f[1];M[6+c]=f[2];
-   return (M[0]*(M[4]*M[8]-M[5]*M[7])-M[1]*(M[3]*M[8]-M[5]*M[6])+M[2]*(M[3]*M[7]-M[4]*M[6]))/d};
- return [cr(0),cr(1),cr(2)];
-}
-function paintFor(hex){
- const e=renderer.toneMappingExposure||1;
- const t=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
- let p=t.map(c=>Math.min(1,Math.max(0.002,(toLin(c)-LOOK_AMB)/LOOK_GAIN)));
- for(let it=0;it<25;it++){
-   const f0=lookOf(p,e).map((x,i)=>x-t[i]);
-   const J=new Array(9),h=1e-4;
-   for(let j=0;j<3;j++){const q=p.slice();q[j]+=h;const fq=lookOf(q,e),fp=lookOf(p,e);for(let i=0;i<3;i++)J[i*3+j]=(fq[i]-fp[i])/h;}
-   J[0]+=1e-3;J[4]+=1e-3;J[8]+=1e-3;
-   const st=solve3(J,f0);if(!st)break;
-   p=p.map((x,i)=>Math.min(1,Math.max(0,x-st[i])));
- }
- return p;
-}
-function initSwatches(){
- const paints=[...paintCache.values()].filter(m=>m.isMeshPhysicalMaterial&&m.clearcoat===1);
- if(!paints.length)return;
- const orig=paints.map(m=>m.color.clone());
- const REDUCE=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
- const opts=[
-   {n:"Original",hex:"#"+orig[0].getHexString(),keep:true},
-   {n:"Red",hex:"#5c070b",sw:"#c9353b"},
-   {n:"Orange",hex:"#a83204",sw:"#ee6b36"},
-   {n:"Blue",hex:"#0a2478",sw:"#3552d6"},
-   {n:"Black",hex:"#030304",sw:"#2b2c30"},
-   {n:"White",hex:"#bcc0c6",sw:"#f1f3f5"}
- ];
- const wrap=document.createElement("div");
- wrap.id="swatches";wrap.setAttribute("role","group");wrap.setAttribute("aria-label","Bike colour");
-
- // the one visible control: a spinning rainbow ring around the current colour. Tap it to fan the swatches out.
- const toggle=document.createElement("button");
- toggle.id="sw-toggle";toggle.type="button";toggle.title="Change bike colour";
- toggle.setAttribute("aria-label","Change bike colour");toggle.setAttribute("aria-expanded","false");
- const setCur=c=>toggle.style.setProperty("--cur",c);
- setCur(opts[0].sw||opts[0].hex);
- const row=document.createElement("div");row.id="sw-row";
- wrap.append(toggle,row);
-
- const setOpen=v=>{wrap.classList.toggle("open",v);toggle.setAttribute("aria-expanded",String(v));if(v)wrap.classList.add("seen")};
- toggle.addEventListener("click",()=>setOpen(!wrap.classList.contains("open")));
- document.addEventListener("pointerdown",e=>{if(wrap.classList.contains("open")&&!wrap.contains(e.target))setOpen(false)});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&wrap.classList.contains("open")){setOpen(false);toggle.focus()}});
-
- // smooth paint blend: ease the material colour from where it is to where it's going
- let tw=0;
- const tweenTo=targets=>{
-   cancelAnimationFrame(tw);
-   if(REDUCE){paints.forEach((m,i)=>m.color.copy(targets[i]));invalidate();return}
-   const from=paints.map(m=>m.color.clone()),t0=performance.now(),ms=550;
-   const step=now=>{
-     const k=Math.min(1,(now-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-     paints.forEach((m,i)=>m.color.copy(from[i]).lerp(targets[i],e));
-     invalidate();
-     if(k<1)tw=requestAnimationFrame(step);
-   };
-   tw=requestAnimationFrame(step);
- };
-
- // custom colour: rainbow swatch that opens the browser's colour picker (live preview while dragging)
- const lab=document.createElement("label");
- lab.className="custom";lab.title="Custom colour";
- const inp=document.createElement("input");
- inp.type="color";inp.value="#2e9e5b";inp.setAttribute("aria-label","Pick a custom colour");
- lab.appendChild(inp);
- const clearSel=()=>{row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));lab.classList.remove("on")};
- const applyCustom=()=>{
-   cancelAnimationFrame(tw);
-   const p=paintFor(inp.value);
-   paints.forEach(m=>m.color.setRGB(p[0],p[1],p[2]));
-   clearSel();lab.classList.add("on","set");lab.style.setProperty("--c",inp.value);setCur(inp.value);
-   invalidate();
- };
- inp.addEventListener("input",applyCustom);
- inp.addEventListener("change",applyCustom);
- lab.addEventListener("click",()=>{if(lab.classList.contains("set")&&!lab.classList.contains("on"))applyCustom()});
-
- opts.forEach((o,i)=>{
-   const b=document.createElement("button");
-   b.type="button";b.title=o.n;b.setAttribute("aria-label",o.n+" colour");
-   b.style.setProperty("--c",o.sw||o.hex);b.style.setProperty("--i",i);
-   b.setAttribute("aria-pressed",i===0?"true":"false");
-   b.addEventListener("click",()=>{
-     tweenTo(paints.map((m,j)=>o.keep?orig[j].clone():new THREE.Color(o.hex)));
-     clearSel();b.setAttribute("aria-pressed","true");setCur(o.sw||o.hex);
-   });
-   row.appendChild(b);
- });
- lab.style.setProperty("--i",opts.length);
- row.appendChild(lab);
- document.body.appendChild(wrap);
-
- // starting colour: white (the teal "Original" swatch is still there to go back to).
- // Applied before the model is revealed, so there is no teal flash.
- const def=opts.findIndex(o=>o.n==="White");
- if(def>-1){
-   paints.forEach(m=>m.color.set(opts[def].hex));
-   row.querySelectorAll("button").forEach((x,i)=>x.setAttribute("aria-pressed",i===def?"true":"false"));
-   setCur(opts[def].sw||opts[def].hex);
-   invalidate();
- }
-}
-
 // ===== Realism: real-time soft shadows on the floor + texture quality =====
 let groundMat=null;
 function setupRealism(box){
@@ -552,7 +427,7 @@ function load(){
    modelSize=Math.max(...s.toArray())||1;
    addContactShadow(b);
    setupRealism(b);
-   initSwatches();
+   [...paintCache.values()].filter(m=>m.isMeshPhysicalMaterial&&m.clearcoat===1).forEach(m=>m.color.set("#bcc0c6"));
    renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 
    frameWhole();
